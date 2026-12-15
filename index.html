@@ -571,7 +571,7 @@
           <button class="pill iori" onclick="focusAgent('muse')">🔥 뮤즈 · 이오리</button>
           <button class="pill athena" onclick="focusAgent('gpt')">✨ 챗지피티 · 아테나</button>
           <button class="pill mai" onclick="focusAgent('claude')">⚡ 클로드 · 레오나</button>
-          <button class="pill chunli" onclick="focusAgent('dongmu')">⚡ 동무 · 춘리</button>
+          <button class="pill chunli" onclick="focusAgent('dongmu')">⚡ 춘리 · 피클</button>
         </div>
       </div>
 
@@ -631,7 +631,7 @@
             <option value="뮤즈 (이오리)">🔥 뮤즈</option>
             <option value="챗지피티 (아테나)">✨ 지피티</option>
             <option value="클로드 (레오나)">⚡ 클로드</option>
-            <option value="동무 (춘리)">⚡ 동무</option>
+            <option value="춘리">⚡ 춘리</option>
           </select>
         </div>
         <button class="btn btn-gold" style="width:100%;" onclick="addTask()">+ 작업 추가</button>
@@ -712,8 +712,8 @@
       },
       dongmu: {
         id: 'dongmu',
-        name: '동무 (춘리 SD)',
-        short: '⚡ 동무',
+        name: '춘리 (피클 SD)',
+        short: '⚡ 춘리',
         role: '자료 조사 · 파일·배치 제작 · 틱톡/유튜브 분석',
         img: 'chunli.png',
         quote: '캐릭터 링크부터 .bat, 조회수 분석까지 싹 챙기고 있어요! 언제든 부르세요.',
@@ -915,7 +915,7 @@
 
     // Workshop Tasks
     const DEFAULT_TASKS = [
-      { id: 1, title: 'RUGEN 로스터 1,000명 채우기 (현재 960명)', owner: '동무 (춘리)', done: false },
+      { id: 1, title: 'RUGEN 로스터 1,000명 채우기 (현재 960명)', owner: '춘리', done: false },
       { id: 2, title: '2Catgirl vs 2 여성격투가 9:16 영상 제작', owner: '뮤즈 (이오리)', done: false },
       { id: 3, title: '32강 토너먼트 menu.sff 최종 마감', owner: '챗지피티 (아테나)', done: false },
       { id: 4, title: '마키 vs 티파 유튜브 쇼츠 추이 체크', owner: '클로드 (레오나)', done: true }
