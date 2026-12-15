@@ -834,7 +834,17 @@
     // Meeting Room
     const chatLog = document.getElementById('chatLog');
     const DEFAULT_MSGS = [];
-    let meetingMsgs = JSON.parse(localStorage.getItem('rugen_meeting_msgs') || 'null') || DEFAULT_MSGS;
+    const CANNED_PATTERNS = [
+      '시선 확 끄는 RUGEN 크림슨·골드 상하단 프레임 시안부터 잡을게요!',
+      '자료·링크·지표 데이터 확인하고 작업실 보드에도 바로 반영해 두겠습니다.',
+      '오늘 마키 vs 티파 유튜브 쇼츠 2시간 만에 718회 넘겼어요.',
+      '이오리 출격 대기 중! 다음은 2Catgirl',
+      '로스터 1,000명 채우는 Lua/select.def 정리도',
+      '해시태그랑 0초 훅 문구 깔끔하게 맞춰 두겠습니다.'
+    ];
+    let meetingMsgs = (JSON.parse(localStorage.getItem('rugen_meeting_msgs') || 'null') || DEFAULT_MSGS)
+      .filter(m => !CANNED_PATTERNS.some(p => (m.text || '').includes(p)));
+    localStorage.setItem('rugen_meeting_msgs', JSON.stringify(meetingMsgs));
 
     function renderChat() {
       chatLog.innerHTML = '';
