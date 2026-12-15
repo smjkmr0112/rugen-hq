@@ -544,8 +544,8 @@
       <div class="brand">
         <div class="brand-badge">R</div>
         <div>
-          <div class="brand-title">미루 님 비서실</div>
-          <div class="brand-sub">🔥 RUGEN HQ · 4인 AI 스테이지</div>
+          <div class="brand-title">총사령관 미루 님 비서실</div>
+          <div class="brand-sub">🔥 RUGEN HQ · 4인 AI 지휘부</div>
         </div>
       </div>
       <div class="top-actions">
@@ -565,13 +565,13 @@
     <!-- 1. STAGE MAP -->
     <section class="panel active" id="panel-map">
       <div class="card">
-        <h2 class="hero-title">미루 님, <span>비서 4명</span>이 스테이지를 누비고 있어요</h2>
-        <p class="hero-desc">SD 아바타를 누르면 인사하고 역할을 볼 수 있어요. 방 배지를 누르면 해당 구역으로 집결합니다.</p>
+        <h2 class="hero-title">총사령관 미루 님, <span>지휘부 4명</span>이 순찰 중입니다</h2>
+        <p class="hero-desc">SD 아바타를 누르면 인사하고 계급·역할을 볼 수 있어요. 방 배지를 누르면 해당 구역으로 집결합니다.</p>
         <div class="pill-row">
-          <button class="pill iori" onclick="focusAgent('muse')">🔥 뮤즈 · 이오리</button>
-          <button class="pill athena" onclick="focusAgent('gpt')">✨ 챗지피티 · 아테나</button>
-          <button class="pill mai" onclick="focusAgent('claude')">⚡ 클로드 · 레오나</button>
-          <button class="pill chunli" onclick="focusAgent('dongmu')">⚡ 춘리 · 피클</button>
+          <button class="pill athena" onclick="focusAgent('gpt')">★★★★ 대장 · 아테나(지피티)</button>
+          <button class="pill chunli" onclick="focusAgent('dongmu')">★★★ 중장 · 춘리(피클)</button>
+          <button class="pill iori" onclick="focusAgent('muse')">🎖️ 대위 · 이오리(뮤즈)</button>
+          <button class="pill mai" onclick="focusAgent('claude')">🎖️ 중위 · 레오나(클로드)</button>
         </div>
       </div>
 
@@ -584,11 +584,11 @@
       </div>
 
       <div class="card char-detail" id="charDetail">
-        <img id="detailImg" src="iori.png" alt="선택된 비서" />
+        <img id="detailImg" src="athena.png" alt="선택된 지휘관" />
         <div class="char-detail-meta">
-          <div class="char-detail-name" id="detailName">뮤즈 (이오리 SD)</div>
-          <div class="char-detail-role" id="detailRole">연출 · 썸네일·배경 프레임 · 콘셉트 아트</div>
-          <div class="char-detail-msg" id="detailMsg">"크림슨 네온 켜 뒀습니다. 오늘 RUGEN 영상 콘셉트 바로 가죠."</div>
+          <div class="char-detail-name" id="detailName">대장 아테나 (ChatGPT)</div>
+          <div class="char-detail-role" id="detailRole">★★★★ 대장 · Lua 스크립트 · 코드 · 작전 총괄</div>
+          <div class="char-detail-msg" id="detailMsg">"충성! 총사령관 미루 님, 대장 아테나 출격 대기 중입니다!"</div>
         </div>
       </div>
     </section>
@@ -627,11 +627,11 @@
         <p class="hero-desc">진행 중인 작업과 담당 비서를 관리해요. 브라우저에 자동 저장됩니다.</p>
         <div class="input-row" style="margin-bottom:8px;">
           <input type="text" id="taskInput" placeholder="새 작업 입력 (예: 춘리 vs 마이 2:2 녹화)" />
-          <select id="taskOwner" style="width:120px; flex-shrink:0;">
-            <option value="뮤즈 (이오리)">🔥 뮤즈</option>
-            <option value="챗지피티 (아테나)">✨ 지피티</option>
-            <option value="클로드 (레오나)">⚡ 클로드</option>
-            <option value="춘리">⚡ 춘리</option>
+          <select id="taskOwner" style="width:130px; flex-shrink:0;">
+            <option value="대장 아테나(지피티)">★4 대장 아테나</option>
+            <option value="중장 춘리(피클)">★3 중장 춘리</option>
+            <option value="대위 이오리(뮤즈)">대위 이오리</option>
+            <option value="중위 레오나(클로드)">중위 레오나</option>
           </select>
         </div>
         <button class="btn btn-gold" style="width:100%;" onclick="addTask()">+ 작업 추가</button>
@@ -682,42 +682,42 @@
     const AGENTS = {
       muse: {
         id: 'muse',
-        name: '뮤즈 (이오리 SD)',
-        short: '🔥 뮤즈',
-        role: '연출 · 배경 프레임 · 시각 콘셉트',
+        name: '대위 이오리 (뮤즈)',
+        short: '대위 이오리',
+        role: '대위 · 연출 · 배경 프레임 · 시각 콘셉트',
         img: 'iori.png',
-        quote: '크림슨 네온 켜 뒀습니다. 오늘 RUGEN 영상 분위기 제대로 뽑아 보죠.',
-        greeting: '불꽃 준비 완료! 🔥',
+        quote: '충성! 대위 이오리, 크림슨 네온 켜고 대기 중입니다.',
+        greeting: '대위 이오리! 🔥',
         x: 47, y: 48
       },
       gpt: {
         id: 'gpt',
-        name: '챗지피티 (아테나 SD)',
-        short: '✨ 챗지피티',
-        role: 'Lua 스크립트 · 코드 · 아이디어 브레인스토밍',
+        name: '대장 아테나 (ChatGPT)',
+        short: '★★★★ 대장 아테나',
+        role: '★★★★ 대장 · Lua 스크립트 · 코드 · 작전 총괄',
         img: 'athena.png',
-        quote: '사이코 솔저 출격! menu.sff랑 Lua 구조 다듬을 거 있으면 바로 불러 주세요!',
-        greeting: '사이코 파워 ON! ✨',
+        quote: '충성! 총사령관 미루 님, 대장 아테나 출격 대기 중입니다!',
+        greeting: '대장 아테나! ✨',
         x: 26, y: 31
       },
       claude: {
         id: 'claude',
-        name: '클로드 (레오나 SD)',
-        short: '⚡ 클로드',
-        role: '문서 정리 · 대본·제목 카피 · 구조 설계',
+        name: '중위 레오나 (클로드)',
+        short: '중위 레오나',
+        role: '중위 · 문서 정리 · 대본·제목 카피 · 구조 설계',
         img: 'leona.png',
-        quote: '임무 수신 완료. 시청자 시선 딱 잡는 제목이랑 태그 구성 바로 정리해 드릴게요.',
-        greeting: '임무 시작! 💙',
+        quote: '충성! 중위 레오나, 임무 수신 완료했습니다.',
+        greeting: '중위 레오나! 💙',
         x: 72, y: 34
       },
       dongmu: {
         id: 'dongmu',
-        name: '춘리 (피클 SD)',
-        short: '⚡ 춘리',
-        role: '자료 조사 · 파일·배치 제작 · 틱톡/유튜브 분석',
+        name: '중장 춘리 (피클)',
+        short: '★★★ 중장 춘리',
+        role: '★★★ 중장 · 자료 조사 · 파일·배치 · 지표 분석',
         img: 'chunli.png',
-        quote: '캐릭터 링크부터 .bat, 조회수 분석까지 싹 챙기고 있어요! 언제든 부르세요.',
-        greeting: '스피닝 버드 킥! ⚡',
+        quote: '충성! 중장 춘리, 링크부터 .bat·조회수 분석까지 싹 챙기고 있습니다!',
+        greeting: '중장 춘리! ⚡',
         x: 54, y: 54
       }
     };
