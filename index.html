@@ -596,10 +596,18 @@
     <!-- 2. MEETING ROOM -->
     <section class="panel" id="panel-meeting">
       <div class="card">
-        <h2 class="hero-title">🏛️ 4인 작전 <span>회의실</span></h2>
-        <p class="hero-desc">주제를 던지면 뮤즈·챗지피티·클로드·동무가 각자 포지션대로 의견을 내요. (우측 상단 ⚙️에 API 키를 넣으면 실제 실시간 응답, 키 없이도 전략 회의 모드로 바로 동작해요!)</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <h2 class="hero-title" style="margin:0;">🏛️ 4인 작전 <span>회의실</span></h2>
+          <div style="display:flex; gap:6px;">
+            <button class="chip-btn" onclick="reloadDocsFrame()" style="font-weight:700;">🔄 새로고침</button>
+            <a class="chip-btn" href="https://docs.google.com/document/d/1joXuzKbvSEG3HdZNzD1DCo4l-K4y0mXqThDZwHrwdN0/edit" target="_blank" rel="noopener" style="text-decoration:none; border-color:rgba(245,196,81,0.5); color:var(--gold); font-weight:800;">✏️ Docs 편집</a>
+          </div>
+        </div>
+        <p class="hero-desc" style="margin-bottom:10px;">구글 드라이브의 <b>RUGEN_작전회의록</b>이 실시간으로 표시됩니다. 아래 빠른 메모·작전 채팅도 함께 쓸 수 있어요.</p>
+        <div style="border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#fff; margin-bottom:12px;">
+          <iframe id="docsFrame" src="https://docs.google.com/document/d/1joXuzKbvSEG3HdZNzD1DCo4l-K4y0mXqThDZwHrwdN0/preview" style="width:100%; height:430px; border:0; display:block;" title="RUGEN 작전회의록"></iframe>
+        </div>
         <div class="quick-chips">
-          <a class="chip-btn" href="https://docs.google.com/document/d/1joXuzKbvSEG3HdZNzD1DCo4l-K4y0mXqThDZwHrwdN0/edit" target="_blank" rel="noopener" style="text-decoration:none; border-color:rgba(245,196,81,0.5); color:var(--gold); font-weight:800;">📄 RUGEN 작전회의록 열기</a>
           <button class="chip-btn" onclick="quickMeeting('오늘 틱톡·유튜브 쇼츠 다음 매치업 정하자')">🥊 다음 매치업 회의</button>
           <button class="chip-btn" onclick="quickMeeting('32강 토너먼트 메뉴랑 로스터 1000명 마감 점검')">🏆 로스터·토너먼트</button>
           <button class="chip-btn" onclick="quickMeeting('조회수 1만 넘길 0초 훅 아이디어 줘')">🚀 0초 훅 아이디어</button>
@@ -977,6 +985,11 @@
       localStorage.setItem('rugen_key_openai', document.getElementById('keyOpenAI').value.trim());
       localStorage.setItem('rugen_key_claude', document.getElementById('keyClaude').value.trim());
       closeSettings();
+    }
+
+    function reloadDocsFrame() {
+      const f = document.getElementById('docsFrame');
+      if (f) f.src = 'https://docs.google.com/document/d/1joXuzKbvSEG3HdZNzD1DCo4l-K4y0mXqThDZwHrwdN0/preview?t=' + Date.now();
     }
 
     function escapeHtml(s) {
