@@ -833,12 +833,7 @@
 
     // Meeting Room
     const chatLog = document.getElementById('chatLog');
-    const DEFAULT_MSGS = [
-      { who: 'dongmu', text: '미루 님! 오늘 마키 vs 티파 유튜브 쇼츠 2시간 만에 718회 넘겼어요. 회의 시작할까요?' },
-      { who: 'muse', text: '이오리 출격 대기 중! 다음은 2Catgirl vs 2 여성격투가 네온 프레임 어때요?' },
-      { who: 'gpt', text: '로스터 1,000명 채우는 Lua/select.def 정리도 바로 도와드릴게요!' },
-      { who: 'claude', text: '해시태그랑 0초 훅 문구 깔끔하게 맞춰 두겠습니다.' }
-    ];
+    const DEFAULT_MSGS = [];
     let meetingMsgs = JSON.parse(localStorage.getItem('rugen_meeting_msgs') || 'null') || DEFAULT_MSGS;
 
     function renderChat() {
@@ -848,6 +843,8 @@
         div.className = 'msg-item' + (m.who === 'user' ? ' user' : '');
         if (m.who === 'user') {
           div.innerHTML = `<div class="msg-bubble"><div class="msg-sender">👑 미루 님</div>${escapeHtml(m.text)}</div>`;
+        } else if (m.who === 'system') {
+          div.innerHTML = `<div class="msg-bubble" style="opacity:0.75; font-size:12px;"><div class="msg-sender">📌 안내</div>${escapeHtml(m.text)}</div>`;
         } else {
           const ag = AGENTS[m.who];
           div.innerHTML = `
@@ -900,13 +897,9 @@
         } catch (e) {}
       }
 
-      // Built-in coordinated strategy replies
-      setTimeout(() => {
-        meetingMsgs.push({ who: 'muse', text: `"${text}" 기준으로 시선 확 끄는 RUGEN 크림슨·골드 상하단 프레임 시안부터 잡을게요!` });
-        meetingMsgs.push({ who: 'dongmu', text: `자료·링크·지표 데이터 확인하고 작업실 보드에도 바로 반영해 두겠습니다. (피클 앱에서 부르시면 파일까지 바로 만들어 드릴게요!)` });
-        saveMeeting();
-        renderChat();
-      }, 350);
+      meetingMsgs.push({ who: 'system', text: '자동 가짜 답변 기능은 꺼져 있습니다. 실제 답변은 ⚙️에서 OpenAI API 키를 연결하거나, 피클(춘리) 앱에서 바로 물어봐 주세요.' });
+      saveMeeting();
+      renderChat();
     }
 
     function saveMeeting() {
