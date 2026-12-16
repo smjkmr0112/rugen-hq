@@ -583,7 +583,7 @@
         <button class="zone-badge" style="left:76%; top:28%;" onclick="gatherAtZone('lounge')">☕ 라운지 · 휴식실</button>
       </div>
 
-      <div id="charCardsList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;"></div>
+      <div id="charCardsList" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-bottom:12px;"></div>
     </section>
 
     <!-- 2. MEETING ROOM -->
@@ -761,10 +761,10 @@
     }
 
     const AGENT_APPS = {
-      gpt:    { label: '📲 ChatGPT 열기', url: 'intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end' },
-      dongmu: { label: '📲 피클 열기',    url: 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.pickle.client;end' },
-      muse:   { label: '📲 뮤즈 열기',    url: 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.facebook.aura;end' },
-      claude: { label: '📲 클로드 열기',  url: 'intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end' }
+      gpt:    { rank: '대장', label: '아테나(ChatGPT)', url: 'intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end' },
+      dongmu: { rank: '중장', label: '춘리(피클)',     url: 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.pickle.client;end' },
+      muse:   { rank: '대위', label: '이오리(뮤즈)',   url: 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.facebook.aura;end' },
+      claude: { rank: '중위', label: '레오나(클로드)', url: 'intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end' }
     };
     const AGENT_ORDER = ['gpt', 'dongmu', 'muse', 'claude'];
     let focusedAgentId = 'gpt';
@@ -782,19 +782,13 @@
         const ag = AGENTS[id];
         const app = AGENT_APPS[id];
         const isSel = id === focusedAgentId;
-        const border = isSel ? 'border-color:rgba(245,196,81,0.75); box-shadow:0 0 0 1px rgba(245,196,81,0.25);' : '';
+        const border = isSel ? 'border-color:rgba(245,196,81,0.8); box-shadow:0 0 0 1px rgba(245,196,81,0.3);' : '';
         return `
-          <div class="card char-detail" id="card-${id}" onclick="openAgentApp('${id}')" style="cursor:pointer; margin-bottom:0; ${border}">
-            <img src="${ag.img}" alt="${ag.name}" />
-            <div class="char-detail-meta">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <div class="char-detail-name">${ag.name}</div>
-                <span class="chip-btn" style="font-size:11px; padding:4px 9px; border-color:rgba(245,196,81,0.5); color:var(--gold); font-weight:800; white-space:nowrap;">${app.label}</span>
-              </div>
-              <div class="char-detail-role">${ag.role}</div>
-              <div class="char-detail-msg">"${ag.quote}"</div>
-            </div>
-          </div>
+          <button type="button" class="card" id="card-${id}" onclick="openAgentApp('${id}')" style="cursor:pointer; margin:0; padding:10px 4px 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; background:var(--card); color:var(--text); ${border}">
+            <img src="${ag.img}" alt="${app.label}" style="width:52px; height:52px; object-fit:contain; border-radius:10px; background:rgba(0,0,0,0.28); padding:3px;" />
+            <div style="font-size:10px; font-weight:800; color:var(--gold); line-height:1.15;">${app.rank}</div>
+            <div style="font-size:9.5px; font-weight:700; color:#fff; line-height:1.2; letter-spacing:-0.4px; white-space:nowrap;">${app.label}</div>
+          </button>
         `;
       }).join('');
     }
