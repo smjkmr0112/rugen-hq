@@ -566,7 +566,7 @@
     <section class="panel active" id="panel-map">
       <div class="card">
         <h2 class="hero-title">총사령관 미루 님, <span>지휘부 4명</span>이 순찰 중입니다</h2>
-        <p class="hero-desc">SD 아바타를 누르면 인사하고 계급·역할을 볼 수 있어요. 방 배지를 누르면 해당 구역으로 집결합니다.</p>
+        <p class="hero-desc">SD 아바타가 단일 RUGEN 아레나를 순찰합니다. 아래 4칸 카드를 누르면 해당 AI 앱이 바로 열려요.</p>
         <div class="pill-row">
           <button class="pill athena" onclick="focusAgent('gpt')">★★★★ 대장 · 아테나(지피티)</button>
           <button class="pill chunli" onclick="focusAgent('dongmu')">★★★ 중장 · 춘리(피클)</button>
@@ -576,11 +576,7 @@
       </div>
 
       <div class="stage-wrap" id="stageWrap">
-        <img class="stage-img" src="stage.jpg" alt="RUGEN 스테이지 맵" />
-        <button class="zone-badge" style="left:50%; top:46%;" onclick="gatherAtZone('arena')">🎯 지휘실 · 아레나</button>
-        <button class="zone-badge" style="left:24%; top:24%;" onclick="gatherAtZone('workshop')">💻 작업실 · 아케이드</button>
-        <button class="zone-badge" style="left:24%; top:71%;" onclick="gatherAtZone('meeting')">🏛️ 회의실 · 원탁</button>
-        <button class="zone-badge" style="left:76%; top:28%;" onclick="gatherAtZone('lounge')">☕ 라운지 · 휴식실</button>
+        <img class="stage-img" src="stage.jpg?v=2" alt="RUGEN 단일 아레나" />
       </div>
 
       <div id="charCardsList" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-bottom:12px;"></div>
@@ -715,17 +711,14 @@
     };
 
     const ZONES = {
-      arena:   { label: '지휘실 · 아레나', points: [[46,45],[55,48],[44,53],[53,55]] },
-      workshop:{ label: '작업실 · 아케이드', points: [[21,28],[28,31],[24,35],[32,27]] },
-      meeting: { label: '회의실 · 원탁', points: [[20,69],[28,69],[22,76],[29,76]] },
-      lounge:  { label: '라운지 · 휴식실', points: [[72,30],[79,32],[74,38],[81,37]] }
+      arena:   { label: '중앙 아레나', points: [[40,42],[60,42],[40,58],[60,58]] },
+      meeting: { label: '중앙 아레나', points: [[40,42],[60,42],[40,58],[60,58]] }
     };
 
     const ALL_WAYPOINTS = [
-      ...ZONES.arena.points,
-      ...ZONES.workshop.points,
-      ...ZONES.meeting.points,
-      ...ZONES.lounge.points
+      [34,42],[50,36],[66,42],
+      [32,52],[50,49],[68,52],
+      [38,62],[52,63],[63,60]
     ];
 
     let roaming = true;
