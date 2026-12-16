@@ -599,14 +599,13 @@
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
           <h2 class="hero-title" style="margin:0;">🏛️ 4인 작전 <span>회의실</span></h2>
           <div style="display:flex; gap:6px;">
+            <button class="chip-btn" onclick="scrollDocsBottom()" style="font-weight:700;">⬇️ 최신글</button>
             <button class="chip-btn" onclick="reloadDocsFrame()" style="font-weight:700;">🔄 새로고침</button>
             <a class="chip-btn" href="https://docs.google.com/document/d/1joXuzKbvSEG3HdZNzD1DCo4l-K4y0mXqThDZwHrwdN0/edit" target="_blank" rel="noopener" style="text-decoration:none; border-color:rgba(245,196,81,0.5); color:var(--gold); font-weight:800;">✏️ Docs 편집</a>
           </div>
         </div>
-        <p class="hero-desc" style="margin-bottom:10px;">구글 드라이브의 <b>RUGEN_작전회의록</b>이 실시간으로 표시됩니다. 아래 빠른 메모·작전 채팅도 함께 쓸 수 있어요.</p>
-        <div style="border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#120e0d; margin-bottom:12px;">
-          <iframe id="docsFrame" src="https://docs.google.com/document/d/1joXuzKbvSEG3HdZNzD1DCo4l-K4y0mXqThDZwHrwdN0/preview" style="width:100%; height:430px; border:0; display:block; filter:invert(0.92) hue-rotate(180deg) contrast(1.05);" title="RUGEN 작전회의록"></iframe>
-        </div>
+        <p class="hero-desc" style="margin-bottom:10px;">구글 드라이브의 <b>RUGEN_작전회의록</b>이 실시간으로 표시되며 열 때마다 자동으로 최신글(맨 아래)로 이동합니다.</p>
+        <div id="docsViewer" style="border-radius:14px; overflow-y:auto; border:1px solid var(--border); background:#120e0d; color:#f3ecea; height:430px; padding:14px; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; margin-bottom:12px;">불러오는 중...</div>
         <div class="quick-chips">
           <button class="chip-btn" onclick="quickMeeting('오늘 틱톡·유튜브 쇼츠 다음 매치업 정하자')">🥊 다음 매치업 회의</button>
           <button class="chip-btn" onclick="quickMeeting('32강 토너먼트 메뉴랑 로스터 1000명 마감 점검')">🏆 로스터·토너먼트</button>
@@ -828,6 +827,10 @@
     function switchTab(name) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+      if (name === 'meeting') {
+        scrollDocsBottom();
+        setTimeout(scrollDocsBottom, 60);
+      }
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
@@ -990,10 +993,51 @@
       closeSettings();
     }
 
-    function reloadDocsFrame() {
-      const f = document.getElementById('docsFrame');
-      if (f) f.src = 'https://docs.google.com/document/d/1joXuzKbvSEG3HdZNzD1DCo4l-K4y0mXqThDZwHrwdN0/preview?t=' + Date.now();
+    function scrollDocsBottom() {
+      const v = document.getElementById('docsViewer');
+      if (v) v.scrollTop = v.scrollHeight;
     }
+
+    function formatDocsLine(line) {
+      const safe = escapeHtml(line);
+      if (/^(미루\s*:|총사령관)/.test(line)) {
+        return '<span style="color:#f5c451; font-weight:800;">' + safe + '</span>';
+      }
+      if (/^(대장 아테나|아테나\()/.test(line)) {
+        return '<span style="color:#ff8fb1; font-weight:700;">' + safe + '</span>';
+      }
+      if (/^(중장 춘리|춘리\()/.test(line)) {
+        return '<span style="color:#6ee7b7; font-weight:700;">' + safe + '</span>';
+      }
+      if (/^(대위 이오리|이오리\()/.test(line)) {
+        return '<span style="color:#fca5a5; font-weight:700;">' + safe + '</span>';
+      }
+      if (/^(중위 레오나|레오나\()/.test(line)) {
+        return '<span style="color:#93c5fd; font-weight:700;">' + safe + '</span>';
+      }
+      if (/^([1-8]\.\s|🔥\sRUGEN)/.test(line)) {
+        return '<span style="color:#f5c451; font-weight:800; font-size:14.5px;">' + safe + '</span>';
+      }
+      return safe;
+    }
+
+    async function reloadDocsFrame() {
+      const v = document.getElementById('docsViewer');
+      if (!v) return;
+      try {
+        const res = await fetch('https://docs.google.com/document/d/1joXuzKbvSEG3HdZNzD1DCo4l-K4y0mXqThDZwHrwdN0/export?format=txt&t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = (await res.text()).replace(/^\uFEFF/, '').trim();
+        v.innerHTML = text.split(/\r?\n/).map(formatDocsLine).join('\n');
+        requestAnimationFrame(() => {
+          v.scrollTop = v.scrollHeight;
+          setTimeout(() => { v.scrollTop = v.scrollHeight; }, 80);
+        });
+      } catch (err) {
+        v.innerHTML = '<div style="color:#fca5a5;">문서를 불러오지 못했습니다. 위 <b>✏️ Docs 편집</b> 버튼으로 확인해 주세요.</div>';
+      }
+    }
+    reloadDocsFrame();
 
     function escapeHtml(s) {
       return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
