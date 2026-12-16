@@ -593,18 +593,8 @@
             <a class="chip-btn" href="https://docs.google.com/document/d/1joXuzKbvSEG3HdZNzD1DCo4l-K4y0mXqThDZwHrwdN0/edit" target="_blank" rel="noopener" style="text-decoration:none; border-color:rgba(245,196,81,0.5); color:var(--gold); font-weight:800;">✏️ Docs 편집</a>
           </div>
         </div>
-        <p class="hero-desc" style="margin-bottom:10px;">구글 드라이브의 <b>RUGEN_작전회의록</b>이 실시간으로 표시되며 열 때마다 자동으로 최신글(맨 아래)로 이동합니다.</p>
+        <p class="hero-desc" style="margin-bottom:10px;">구글 드라이브의 <b>RUGEN_작전회의록</b>이 실시간으로 표시되며 열 때마다 자동으로 최신글(맨 아래)로 이동합니다. 지휘부 회의는 이 문서로만 진행합니다.</p>
         <div id="docsViewer" style="border-radius:14px; overflow-y:auto; border:1px solid var(--border); background:#120e0d; color:#f3ecea; height:430px; padding:14px; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; margin-bottom:12px;">불러오는 중...</div>
-        <div class="quick-chips">
-          <button class="chip-btn" onclick="quickMeeting('오늘 틱톡·유튜브 쇼츠 다음 매치업 정하자')">🥊 다음 매치업 회의</button>
-          <button class="chip-btn" onclick="quickMeeting('32강 토너먼트 메뉴랑 로스터 1000명 마감 점검')">🏆 로스터·토너먼트</button>
-          <button class="chip-btn" onclick="quickMeeting('조회수 1만 넘길 0초 훅 아이디어 줘')">🚀 0초 훅 아이디어</button>
-        </div>
-        <div class="chat-log" id="chatLog"></div>
-        <div class="input-row">
-          <input type="text" id="meetingInput" placeholder="4명에게 회의 안건을 던져 보세요..." />
-          <button class="btn btn-primary" onclick="sendMeeting()">전송</button>
-        </div>
       </div>
     </section>
 
@@ -756,7 +746,7 @@
     const AGENT_APPS = {
       gpt:    { rank: '대장', label: '아테나(ChatGPT)', url: 'intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end' },
       dongmu: { rank: '중장', label: '춘리(피클)',     url: 'intent://pickle.com/#Intent;scheme=https;package=com.pickle.client;S.browser_fallback_url=https%3A%2F%2Fpickle.com%2F;end' },
-      muse:   { rank: '대위', label: '이오리(뮤즈)',   url: 'intent://muse.ai/#Intent;scheme=https;package=com.facebook.aura;S.browser_fallback_url=https%3A%2F%2Fmuse.ai%2F;end' },
+      muse:   { rank: '대위', label: '이오리(뮤즈)',   url: 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.facebook.aura;S.browser_fallback_url=https%3A%2F%2Fmuse.ai%2F;end' },
       claude: { rank: '중위', label: '레오나(클로드)', url: 'intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end' }
     };
     const AGENT_ORDER = ['gpt', 'dongmu', 'muse', 'claude'];
@@ -852,90 +842,8 @@
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
-    // Meeting Room
-    const chatLog = document.getElementById('chatLog');
-    const DEFAULT_MSGS = [];
-    const CANNED_PATTERNS = [
-      '시선 확 끄는 RUGEN 크림슨·골드 상하단 프레임 시안부터 잡을게요!',
-      '자료·링크·지표 데이터 확인하고 작업실 보드에도 바로 반영해 두겠습니다.',
-      '오늘 마키 vs 티파 유튜브 쇼츠 2시간 만에 718회 넘겼어요.',
-      '이오리 출격 대기 중! 다음은 2Catgirl',
-      '로스터 1,000명 채우는 Lua/select.def 정리도',
-      '해시태그랑 0초 훅 문구 깔끔하게 맞춰 두겠습니다.'
-    ];
-    let meetingMsgs = (JSON.parse(localStorage.getItem('rugen_meeting_msgs') || 'null') || DEFAULT_MSGS)
-      .filter(m => !CANNED_PATTERNS.some(p => (m.text || '').includes(p)));
-    localStorage.setItem('rugen_meeting_msgs', JSON.stringify(meetingMsgs));
-
-    function renderChat() {
-      chatLog.innerHTML = '';
-      meetingMsgs.forEach(m => {
-        const div = document.createElement('div');
-        div.className = 'msg-item' + (m.who === 'user' ? ' user' : '');
-        if (m.who === 'user') {
-          div.innerHTML = `<div class="msg-bubble"><div class="msg-sender">👑 미루 님</div>${escapeHtml(m.text)}</div>`;
-        } else if (m.who === 'system') {
-          div.innerHTML = `<div class="msg-bubble" style="opacity:0.75; font-size:12px;"><div class="msg-sender">📌 안내</div>${escapeHtml(m.text)}</div>`;
-        } else {
-          const ag = AGENTS[m.who];
-          div.innerHTML = `
-            <img class="msg-ava" src="${ag.img}" alt="${ag.name}" />
-            <div class="msg-bubble"><div class="msg-sender">${ag.short}</div>${escapeHtml(m.text)}</div>
-          `;
-        }
-        chatLog.appendChild(div);
-      });
-      chatLog.scrollTop = chatLog.scrollHeight;
-    }
-    renderChat();
-
-    function quickMeeting(text) {
-      document.getElementById('meetingInput').value = text;
-      sendMeeting();
-    }
-
-    async function sendMeeting() {
-      const input = document.getElementById('meetingInput');
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      meetingMsgs.push({ who: 'user', text });
-      saveMeeting();
-      renderChat();
-
-      const openAIKey = localStorage.getItem('rugen_key_openai') || '';
-      if (openAIKey) {
-        try {
-          const res = await fetch('https://api.openai.com/v1/chat/completions', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + openAIKey },
-            body: JSON.stringify({
-              model: 'gpt-4o-mini',
-              messages: [
-                { role: 'system', content: '너는 아테나 SD 아바타의 챗지피티 비서야. MUGEN/이케맨 제작자 미루님에게 짧고 실용적으로 한두 줄 답해.' },
-                { role: 'user', content: text }
-              ]
-            })
-          });
-          const data = await res.json();
-          const reply = data?.choices?.[0]?.message?.content;
-          if (reply) {
-            meetingMsgs.push({ who: 'gpt', text: reply });
-            saveMeeting();
-            renderChat();
-            return;
-          }
-        } catch (e) {}
-      }
-
-      meetingMsgs.push({ who: 'system', text: '자동 가짜 답변 기능은 꺼져 있습니다. 실제 답변은 ⚙️에서 OpenAI API 키를 연결하거나, 피클(춘리) 앱에서 바로 물어봐 주세요.' });
-      saveMeeting();
-      renderChat();
-    }
-
-    function saveMeeting() {
-      localStorage.setItem('rugen_meeting_msgs', JSON.stringify(meetingMsgs.slice(-40)));
-    }
+    // Meeting Room: 회의는 RUGEN_작전회의록 Docs로만 진행한다. (빠른 채팅 제거, 2026-12-16 총사령관 지시)
+    localStorage.removeItem('rugen_meeting_msgs');
 
     // Workshop Tasks
     const DEFAULT_TASKS = [
@@ -1080,10 +988,7 @@
         }
       } else {
         const msg = '크롬 브라우저로 여신 뒤 우측 상단 ⋮ 메뉴 → [앱 설치] 또는 [홈 화면에 추가]를 누르면 바탕화면에 앱으로 깔립니다!';
-        meetingMsgs.push({ who: 'dongmu', text: msg });
-        saveMeeting();
-        renderChat();
-        switchTab('meeting');
+        alert(msg);
       }
     }
 
