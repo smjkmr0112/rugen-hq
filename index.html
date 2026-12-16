@@ -583,10 +583,13 @@
         <button class="zone-badge" style="left:76%; top:28%;" onclick="gatherAtZone('lounge')">☕ 라운지 · 휴식실</button>
       </div>
 
-      <div class="card char-detail" id="charDetail">
+      <div class="card char-detail" id="charDetail" onclick="openFocusedAgentApp()" style="cursor:pointer;">
         <img id="detailImg" src="athena.png" alt="선택된 지휘관" />
         <div class="char-detail-meta">
-          <div class="char-detail-name" id="detailName">대장 아테나 (ChatGPT)</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div class="char-detail-name" id="detailName">대장 아테나 (ChatGPT)</div>
+            <span class="chip-btn" id="detailAppBtn" style="font-size:11px; padding:4px 9px; border-color:rgba(245,196,81,0.5); color:var(--gold); font-weight:800; white-space:nowrap;">📲 ChatGPT 열기</span>
+          </div>
           <div class="char-detail-role" id="detailRole">★★★★ 대장 · Lua 스크립트 · 코드 · 작전 총괄</div>
           <div class="char-detail-msg" id="detailMsg">"충성! 총사령관 미루 님, 대장 아테나 출격 대기 중입니다!"</div>
         </div>
@@ -757,15 +760,32 @@
       b._t = setTimeout(() => b.classList.remove('show'), 2600);
     }
 
+    const AGENT_APPS = {
+      gpt:    { label: '📲 ChatGPT 열기', url: 'intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end' },
+      dongmu: { label: '📲 피클 열기',    url: 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.pickle.client;end' },
+      muse:   { label: '📲 뮤즈 열기',    url: 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.facebook.aura;end' },
+      claude: { label: '📲 클로드 열기',  url: 'intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end' }
+    };
+    let focusedAgentId = 'gpt';
+
+    function openFocusedAgentApp() {
+      const app = AGENT_APPS[focusedAgentId];
+      if (!app) return;
+      window.location.href = app.url;
+    }
+
     function focusAgent(id) {
       const ag = AGENTS[id];
       if (!ag) return;
+      focusedAgentId = id;
       document.querySelectorAll('.avatar-node').forEach(n => n.classList.remove('selected'));
       document.getElementById('ava-' + id).classList.add('selected');
       document.getElementById('detailImg').src = ag.img;
       document.getElementById('detailName').textContent = ag.name;
       document.getElementById('detailRole').textContent = ag.role;
       document.getElementById('detailMsg').textContent = `"${ag.quote}"`;
+      const btn = document.getElementById('detailAppBtn');
+      if (btn && AGENT_APPS[id]) btn.textContent = AGENT_APPS[id].label;
       showSpeech(id, ag.greeting);
     }
 
