@@ -51,6 +51,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       padding: 6px 2px 12px;
     }
@@ -58,6 +59,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex: 1 1 auto;
       min-width: 0;
     }
     .brand-badge {
@@ -79,6 +81,7 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
+      white-space: nowrap;
     }
     .brand-sub {
       font-size: 12px;
@@ -87,12 +90,37 @@
       display: flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
     }
     .top-actions {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
       gap: 8px;
+      margin-left: auto;
       flex-shrink: 0;
+    }
+    .lock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .lock-btn:hover, .lock-btn:active {
+      color: var(--gold);
+      border-color: rgba(245, 196, 81, 0.5);
     }
     .live-pill {
       display: inline-flex;
@@ -524,6 +552,194 @@
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
 
+    /* Lock Screen */
+    body.locked { overflow: hidden; }
+    body.locked .app,
+    body.locked .bottom-dock { display: none !important; }
+    html.preunlocked .lock-screen { display: none !important; }
+    html.preunlocked body.locked .app { display: block !important; }
+    html.preunlocked body.locked .bottom-dock { display: grid !important; }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      place-items: center;
+      padding: calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(245, 196, 81, 0.13), transparent 46%),
+        radial-gradient(circle at 50% 100%, rgba(230, 57, 70, 0.12), transparent 52%),
+        #0b0707;
+    }
+    body.locked .lock-screen { display: grid; }
+    .lock-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(245, 196, 81, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 196, 81, 0.035) 1px, transparent 1px);
+      background-size: 34px 34px;
+      -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 78%);
+      mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 78%);
+    }
+    .lock-card {
+      position: relative;
+      width: min(340px, 100%);
+      padding: 26px 20px 20px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #1e1614 0%, #120c0b 100%);
+      border: 1px solid rgba(245, 196, 81, 0.38);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 22px 60px rgba(0, 0, 0, 0.75), 0 0 46px rgba(245, 196, 81, 0.09);
+      text-align: center;
+      animation: lockIn 0.35s ease both;
+    }
+    .lock-emblem {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff5a5f, #7a0c18);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 24px;
+      color: #fff;
+      box-shadow: 0 0 22px var(--crimson-glow), inset 0 0 12px rgba(0, 0, 0, 0.35);
+    }
+    .lock-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .lock-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .lock-title span { color: var(--gold); }
+    .lock-sub {
+      margin: 5px 0 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .lock-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      height: 20px;
+      margin-bottom: 8px;
+    }
+    .lock-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(245, 196, 81, 0.5);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.15s ease;
+    }
+    .lock-dot.filled {
+      background: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(245, 196, 81, 0.75);
+      transform: scale(1.08);
+    }
+    .lock-dot.err {
+      border-color: var(--crimson);
+      background: rgba(230, 57, 70, 0.35);
+      box-shadow: 0 0 10px var(--crimson-glow);
+    }
+    .lock-card.granted .lock-dot {
+      background: var(--lime-gold);
+      border-color: var(--lime-gold);
+      box-shadow: 0 0 14px rgba(216, 232, 74, 0.8);
+    }
+    .lock-msg {
+      min-height: 20px;
+      margin: 2px 0 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ff8e97;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .lock-msg.error, .lock-msg.ok { opacity: 1; }
+    .lock-msg.ok { color: var(--lime-gold); }
+    .lock-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 264px;
+      margin: 0 auto;
+    }
+    .lock-key {
+      height: 58px;
+      border-radius: 18px;
+      border: 1px solid rgba(245, 196, 81, 0.22);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .lock-key:hover { border-color: rgba(245, 196, 81, 0.5); }
+    .lock-key:active, .lock-key.pressed {
+      transform: scale(0.94);
+      background: rgba(245, 196, 81, 0.16);
+      border-color: rgba(245, 196, 81, 0.75);
+      box-shadow: 0 0 18px rgba(245, 196, 81, 0.22);
+      color: var(--gold);
+    }
+    .lock-key.del { font-size: 18px; color: var(--muted); }
+    .lock-key.ok {
+      font-size: 15px;
+      font-weight: 900;
+      color: #1b120e;
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.45), rgba(212, 150, 34, 0.35));
+      border-color: rgba(245, 196, 81, 0.55);
+      opacity: 0.6;
+    }
+    .lock-key.ok.ready {
+      opacity: 1;
+      background: linear-gradient(135deg, #f5c451, #d49622);
+      box-shadow: 0 0 18px rgba(245, 196, 81, 0.3);
+    }
+    .lock-foot {
+      margin-top: 14px;
+      font-size: 10.5px;
+      color: rgba(181, 163, 151, 0.75);
+      letter-spacing: 0.02em;
+    }
+    .lock-card.shake { animation: lockShake 0.42s cubic-bezier(.36, .07, .19, .97); }
+    .lock-screen.granted { animation: lockOut 0.34s ease forwards; pointer-events: none; }
+
+    @keyframes lockIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes lockShake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+    @keyframes lockOut {
+      to { opacity: 0; transform: scale(1.05); }
+    }
+
     @keyframes waddle {
       0% { transform: translateY(0) rotate(-1.5deg); }
       100% { transform: translateY(-4px) rotate(1.5deg); }
@@ -537,8 +753,46 @@
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('rugen_hq_auth') === '11647e03809a7a8c935654474eab3ba87ba3c69f68d4c150c8016fb18d7c6c0a') {
+          document.documentElement.classList.add('preunlocked');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body>
+<body class="locked">
+  <!-- Lock Screen -->
+  <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-emblem">R</div>
+      <div class="lock-eyebrow">RUGEN HQ · ACCESS CONTROL</div>
+      <h1 class="lock-title" id="lockTitle">RUGEN <span>작전지휘부</span></h1>
+      <p class="lock-sub">총사령관 전용 · 접근 코드 4자리를 입력하세요</p>
+      <div class="lock-dots" id="lockDots" aria-hidden="true">
+        <span class="lock-dot"></span><span class="lock-dot"></span><span class="lock-dot"></span><span class="lock-dot"></span>
+      </div>
+      <div class="lock-msg" id="lockMsg" role="alert" aria-live="assertive"></div>
+      <div class="lock-keypad" id="lockKeypad" aria-label="숫자 키패드">
+        <button type="button" class="lock-key" data-key="1">1</button>
+        <button type="button" class="lock-key" data-key="2">2</button>
+        <button type="button" class="lock-key" data-key="3">3</button>
+        <button type="button" class="lock-key" data-key="4">4</button>
+        <button type="button" class="lock-key" data-key="5">5</button>
+        <button type="button" class="lock-key" data-key="6">6</button>
+        <button type="button" class="lock-key" data-key="7">7</button>
+        <button type="button" class="lock-key" data-key="8">8</button>
+        <button type="button" class="lock-key" data-key="9">9</button>
+        <button type="button" class="lock-key del" data-key="del" aria-label="지우기">⌫</button>
+        <button type="button" class="lock-key" data-key="0">0</button>
+        <button type="button" class="lock-key ok" data-key="ok" aria-label="확인">확인</button>
+      </div>
+      <div class="lock-foot">인증 후 이 기기에서는 자동으로 열립니다</div>
+    </div>
+  </div>
+
   <div class="app">
     <header class="topbar">
       <div class="brand">
@@ -551,6 +805,7 @@
       <div class="top-actions">
         <button class="live-pill" id="installBtn" onclick="installApp()" style="cursor:pointer;">📲 앱 설치</button>
         <div class="live-pill"><span class="live-dot"></span><span id="modeBadge">4명 순찰 중</span></div>
+        <button class="lock-btn" id="lockNowBtn" type="button" title="다시 잠금" onclick="lockNow()">🔒 잠금</button>
         <button class="icon-btn" id="openSettingsBtn" title="API 키 설정">⚙️</button>
       </div>
     </header>
@@ -846,13 +1101,14 @@
         moveAgent(id, Math.max(12, Math.min(88, pt[0] + jitterX)), Math.max(20, Math.min(82, pt[1] + jitterY)));
       });
     }
-    startRoaming();
+    // 순찰은 잠금 해제(unlockHQ) 후 시작한다.
 
     // Tabs
     function switchTab(name) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
       if (name === 'meeting') {
+        ensureDocsLoaded();
         scrollDocsBottom();
         setTimeout(scrollDocsBottom, 60);
       }
@@ -980,7 +1236,12 @@
         v.innerHTML = '<div style="color:#fca5a5;">문서를 불러오지 못했습니다. 위 <b>✏️ Docs 편집</b> 버튼으로 확인해 주세요.</div>';
       }
     }
-    reloadDocsFrame();
+    let docsLoaded = false;
+    function ensureDocsLoaded() {
+      if (docsLoaded) return;
+      docsLoaded = true;
+      reloadDocsFrame();
+    }
 
     function escapeHtml(s) {
       return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1011,6 +1272,169 @@
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    // === PIN 잠금 화면 ===
+    const LOCK_HASH = '11647e03809a7a8c935654474eab3ba87ba3c69f68d4c150c8016fb18d7c6c0a';
+    const LOCK_SALT = 'RUGEN_HQ::lock::v1::';
+    const LOCK_TOKEN_KEY = 'rugen_hq_auth';
+    const LOCK_PIN_LEN = 4;
+
+    const lockScreen = document.getElementById('lockScreen');
+    const lockCard = document.getElementById('lockCard');
+    const lockMsg = document.getElementById('lockMsg');
+    const lockDots = Array.from(document.querySelectorAll('#lockDots .lock-dot'));
+    const lockKeypad = document.getElementById('lockKeypad');
+    const lockOkBtn = lockKeypad.querySelector('[data-key="ok"]');
+    let lockInput = '';
+    let lockBusy = false;
+    let lockFailTimer = null;
+
+    function getAuthToken() {
+      try { return localStorage.getItem(LOCK_TOKEN_KEY); } catch (e) { return null; }
+    }
+    function setAuthToken() {
+      try { localStorage.setItem(LOCK_TOKEN_KEY, LOCK_HASH); } catch (e) {}
+    }
+    function clearAuthToken() {
+      try { localStorage.removeItem(LOCK_TOKEN_KEY); } catch (e) {}
+    }
+
+    function renderLockDots() {
+      lockDots.forEach((d, i) => d.classList.toggle('filled', i < lockInput.length));
+      lockOkBtn.classList.toggle('ready', lockInput.length === LOCK_PIN_LEN && !lockBusy);
+    }
+    function clearLockMsg() {
+      lockMsg.textContent = '';
+      lockMsg.className = 'lock-msg';
+    }
+    async function hashPin(pin) {
+      const data = new TextEncoder().encode(LOCK_SALT + pin);
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function lockFail() {
+      lockBusy = false;
+      lockInput = '';
+      renderLockDots();
+      lockDots.forEach(d => d.classList.add('err'));
+      lockMsg.textContent = '접근 코드가 일치하지 않습니다';
+      lockMsg.className = 'lock-msg error';
+      lockCard.classList.remove('shake');
+      void lockCard.offsetWidth;
+      lockCard.classList.add('shake');
+      clearTimeout(lockFailTimer);
+      lockFailTimer = setTimeout(() => {
+        lockDots.forEach(d => d.classList.remove('err'));
+        lockCard.classList.remove('shake');
+      }, 650);
+      if (navigator.vibrate) { try { navigator.vibrate(50); } catch (e) {} }
+    }
+
+    async function submitLock() {
+      if (lockBusy || !document.body.classList.contains('locked')) return;
+      if (lockInput.length !== LOCK_PIN_LEN) return;
+      lockBusy = true;
+      renderLockDots();
+      let ok = false;
+      try {
+        if (!(window.crypto && crypto.subtle)) throw new Error('no web crypto');
+        ok = (await hashPin(lockInput)) === LOCK_HASH;
+      } catch (e) {
+        lockBusy = false;
+        lockInput = '';
+        renderLockDots();
+        lockMsg.textContent = '보안 연결(HTTPS)에서만 열 수 있습니다';
+        lockMsg.className = 'lock-msg error';
+        return;
+      }
+      if (!ok) { lockFail(); return; }
+      setAuthToken();
+      lockCard.classList.add('granted');
+      lockMsg.textContent = '인증 완료 · 작전지휘부 개방';
+      lockMsg.className = 'lock-msg ok';
+      setTimeout(() => unlockHQ(true), 380);
+    }
+
+    function pressLockDigit(d) {
+      if (lockBusy) return;
+      if (lockMsg.classList.contains('error')) clearLockMsg();
+      if (lockInput.length >= LOCK_PIN_LEN) return;
+      lockInput += d;
+      renderLockDots();
+      if (lockInput.length === LOCK_PIN_LEN) setTimeout(submitLock, 120);
+    }
+    function pressLockBackspace() {
+      if (lockBusy) return;
+      if (lockMsg.classList.contains('error')) clearLockMsg();
+      lockInput = lockInput.slice(0, -1);
+      renderLockDots();
+    }
+
+    lockKeypad.addEventListener('click', (e) => {
+      const btn = e.target.closest('.lock-key');
+      if (!btn) return;
+      const key = btn.dataset.key;
+      if (key === 'del') pressLockBackspace();
+      else if (key === 'ok') { if (lockInput.length === LOCK_PIN_LEN) submitLock(); }
+      else pressLockDigit(key);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.body.classList.contains('locked')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pressLockDigit(e.key); }
+      else if (e.key === 'Backspace') { e.preventDefault(); pressLockBackspace(); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (lockInput.length === LOCK_PIN_LEN) submitLock(); }
+    });
+
+    function unlockHQ(animated) {
+      clearTimeout(lockFailTimer);
+      lockDots.forEach(d => d.classList.remove('err'));
+      lockCard.classList.remove('shake');
+      lockBusy = false;
+      lockInput = '';
+      renderLockDots();
+      clearLockMsg();
+      document.documentElement.classList.remove('preunlocked');
+      if (animated) {
+        lockScreen.classList.add('granted');
+        setTimeout(() => {
+          document.body.classList.remove('locked');
+          lockScreen.classList.remove('granted');
+          lockCard.classList.remove('granted');
+        }, 320);
+      } else {
+        document.body.classList.remove('locked');
+        lockCard.classList.remove('granted');
+      }
+      startRoaming();
+      ensureDocsLoaded();
+    }
+
+    function lockNow() {
+      clearAuthToken();
+      clearInterval(roamTimer);
+      roaming = false;
+      clearTimeout(lockFailTimer);
+      lockBusy = false;
+      lockInput = '';
+      clearLockMsg();
+      lockCard.classList.remove('granted', 'shake');
+      lockDots.forEach(d => d.classList.remove('err'));
+      renderLockDots();
+      const modal = document.getElementById('settingsModal');
+      if (modal) modal.classList.remove('open');
+      document.documentElement.classList.remove('preunlocked');
+      document.body.classList.add('locked');
+      window.scrollTo(0, 0);
+    }
+
+    if (getAuthToken() === LOCK_HASH) {
+      unlockHQ(false);
+    } else {
+      renderLockDots();
     }
   </script>
 </body>
