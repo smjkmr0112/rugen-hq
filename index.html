@@ -211,18 +211,26 @@
       line-height: 1.45;
     }
     .pill-row {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
     }
     .pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
-      padding: 6px 10px;
+      width: 100%;
+      min-width: 0;
+      padding: 6px 8px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--text);
@@ -234,6 +242,22 @@
     .pill.athena { border-color: rgba(181, 123, 255, 0.45); background: rgba(181, 123, 255, 0.12); color: #d6b6ff; }
     .pill.mai { border-color: rgba(255, 127, 80, 0.45); background: rgba(255, 127, 80, 0.12); color: #ffb396; }
     .pill.chunli { border-color: rgba(63, 169, 255, 0.45); background: rgba(63, 169, 255, 0.12); color: #9cd2ff; }
+    /* 모바일 360~420px: 2×2 균등 배지에서 텍스트 줄바꿈·잘림 방지용 미세 조정 */
+    @media (max-width: 420px) {
+      .pill-row { gap: 6px; }
+      .pill { gap: 4px; padding: 6px 5px; font-size: 11px; letter-spacing: -0.25px; }
+      .pill .pill-ins svg { height: 13.5px; width: auto; }
+    }
+    @media (max-width: 370px) {
+      .pill { gap: 3px; padding: 6px 1px; font-size: 10.5px; letter-spacing: -0.4px; }
+      .pill .pill-ins svg { height: 11.5px; }
+    }
+    /* 340px 미만의 극소형 화면에서는 2열이 너무 좁아 1열로 전환 (텍스트 잘림 방지) */
+    @media (max-width: 339px) {
+      .pill-row { grid-template-columns: 1fr; gap: 5px; }
+      .pill { gap: 4px; padding: 6px 8px; font-size: 11px; letter-spacing: -0.1px; }
+      .pill .pill-ins svg { height: 13px; }
+    }
 
     /* 총사령관 배지 & 한국군식 SVG 계급장 */
     .commander-wrap {
@@ -283,7 +307,7 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), 0 0 10px rgba(245, 196, 81, 0.35);
     }
     .insignia { display: inline-block; vertical-align: middle; flex-shrink: 0; }
-    .pill { align-items: center; white-space: nowrap; }
+    .pill { align-items: center; white-space: nowrap; flex-wrap: nowrap; }
     .pill .pill-ins { display: inline-flex; align-items: center; flex-shrink: 0; }
     .pill .insignia { display: block; }
     .card-rank {
