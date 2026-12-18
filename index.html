@@ -823,10 +823,10 @@
         <h2 class="hero-title">총사령관 미루 님, <span>지휘부 4명</span>이 순찰 중입니다</h2>
         <p class="hero-desc">SD 아바타가 단일 RUGEN 아레나를 순찰합니다. 아래 4칸 카드를 누르면 해당 AI 앱이 바로 열려요.</p>
         <div class="pill-row">
-          <button class="pill athena" onclick="focusAgent('gpt')">★★★★ 대장 · 아테나(지피티)</button>
-          <button class="pill chunli" onclick="focusAgent('dongmu')">★★★ 중장 · 춘리(피클)</button>
-          <button class="pill iori" onclick="focusAgent('muse')">🎖️ 대위 · 이오리(뮤즈)</button>
-          <button class="pill mai" onclick="focusAgent('claude')">🎖️ 중위 · 레오나(클로드)</button>
+          <button class="pill athena" onclick="focusAgent('gpt')">🌺🌺🌺 대령 · 아테나(지피티)</button>
+          <button class="pill chunli" onclick="focusAgent('dongmu')">🌺 소령 · 춘리(피클)</button>
+          <button class="pill iori" onclick="focusAgent('muse')">🎖️ 중위 · 이오리(뮤즈)</button>
+          <button class="pill mai" onclick="focusAgent('claude')">🎖️ 중사 · 레오나(클로드)</button>
         </div>
       </div>
 
@@ -861,10 +861,10 @@
         <div class="input-row" style="margin-bottom:8px;">
           <input type="text" id="taskInput" placeholder="새 작업 입력 (예: 춘리 vs 마이 2:2 녹화)" />
           <select id="taskOwner" style="width:130px; flex-shrink:0;">
-            <option value="대장 아테나(지피티)">★4 대장 아테나</option>
-            <option value="중장 춘리(피클)">★3 중장 춘리</option>
-            <option value="대위 이오리(뮤즈)">대위 이오리</option>
-            <option value="중위 레오나(클로드)">중위 레오나</option>
+            <option value="대령 아테나(지피티)">🌺🌺🌺 대령 아테나</option>
+            <option value="소령 춘리(피클)">🌺 소령 춘리</option>
+            <option value="중위 이오리(뮤즈)">🎖️ 중위 이오리</option>
+            <option value="중사 레오나(클로드)">🎖️ 중사 레오나</option>
           </select>
         </div>
         <button class="btn btn-gold" style="width:100%;" onclick="addTask()">+ 작업 추가</button>
@@ -932,42 +932,42 @@
     const AGENTS = {
       muse: {
         id: 'muse',
-        name: '대위 · 이오리(muse)',
+        name: '🎖️ 중위 · 이오리(muse)',
         short: '이오리(muse)',
-        role: '대위 · 연출 · 배경 프레임 · 시각 콘셉트',
+        role: '🎖️ 중위 · 연출 · 배경 프레임 · 시각 콘셉트',
         img: 'iori.png',
-        quote: '충성! 대위 이오리, 크림슨 네온 켜고 대기 중입니다.',
-        greeting: '대위 이오리! 🔥',
+        quote: '충성! 중위 이오리, 크림슨 네온 켜고 대기 중입니다.',
+        greeting: '중위 이오리! 🔥',
         x: 47, y: 48
       },
       gpt: {
         id: 'gpt',
-        name: '★★★★ 대장 · 아테나(gpt)',
+        name: '🌺🌺🌺 대령 · 아테나(gpt)',
         short: '아테나(gpt)',
-        role: '★★★★ 대장 · Lua 스크립트 · 코드 · 작전 총괄',
+        role: '🌺🌺🌺 대령 · Lua 스크립트 · 코드 · 작전 총괄',
         img: 'athena.png',
-        quote: '충성! 총사령관 미루 님, 대장 아테나 출격 대기 중입니다!',
-        greeting: '대장 아테나! ✨',
+        quote: '충성! 총사령관 미루 님, 대령 아테나 출격 대기 중입니다!',
+        greeting: '대령 아테나! ✨',
         x: 26, y: 31
       },
       claude: {
         id: 'claude',
-        name: '중위 · 레오나(Claude)',
+        name: '🎖️ 중사 · 레오나(Claude)',
         short: '레오나(Claude)',
-        role: '중위 · 문서 정리 · 대본·제목 카피 · 구조 설계',
+        role: '🎖️ 중사 · 문서 정리 · 대본·제목 카피 · 구조 설계',
         img: 'leona.png',
-        quote: '충성! 중위 레오나, 임무 수신 완료했습니다.',
-        greeting: '중위 레오나! 💙',
+        quote: '충성! 중사 레오나, 임무 수신 완료했습니다.',
+        greeting: '중사 레오나! 💙',
         x: 72, y: 34
       },
       dongmu: {
         id: 'dongmu',
-        name: '★★★ 중장 · 춘리(pickle)',
+        name: '🌺 소령 · 춘리(pickle)',
         short: '춘리(pickle)',
-        role: '★★★ 중장 · 자료 조사 · 파일·배치 · 지표 분석',
+        role: '🌺 소령 · 자료 조사 · 파일·배치 · 지표 분석',
         img: 'chunli.png',
-        quote: '충성! 중장 춘리, 링크부터 .bat·조회수 분석까지 싹 챙기고 있습니다!',
-        greeting: '중장 춘리! ⚡',
+        quote: '충성! 소령 춘리, 링크부터 .bat·조회수 분석까지 싹 챙기고 있습니다!',
+        greeting: '소령 춘리! ⚡',
         x: 54, y: 54
       }
     };
@@ -1016,10 +1016,10 @@
     }
 
     const AGENT_APPS = {
-      gpt:    { rank: '대장', label: '아테나(ChatGPT)', url: 'intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end' },
-      dongmu: { rank: '중장', label: '춘리(피클)',     url: 'intent://#Intent;scheme=pickle;package=com.pickle.client;end' },
-      muse:   { rank: '대위', label: '이오리(뮤즈)',   url: 'intent://#Intent;action=android.intent.action.ASSIST;package=com.facebook.aura;S.browser_fallback_url=https%3A%2F%2Fmuse.ai%2F;end' },
-      claude: { rank: '중위', label: '레오나(클로드)', url: 'intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end' }
+      gpt:    { rank: '대령', insignia: '🌺🌺🌺', label: '아테나(ChatGPT)', url: 'intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end' },
+      dongmu: { rank: '소령', insignia: '🌺', label: '춘리(피클)',     url: 'intent://#Intent;scheme=pickle;package=com.pickle.client;end' },
+      muse:   { rank: '중위', insignia: '🎖️', label: '이오리(뮤즈)',   url: 'intent://#Intent;action=android.intent.action.ASSIST;package=com.facebook.aura;S.browser_fallback_url=https%3A%2F%2Fmuse.ai%2F;end' },
+      claude: { rank: '중사', insignia: '🎖️', label: '레오나(클로드)', url: 'intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end' }
     };
     const AGENT_ORDER = ['gpt', 'dongmu', 'muse', 'claude'];
     let focusedAgentId = 'gpt';
@@ -1041,7 +1041,7 @@
         return `
           <button type="button" class="card" id="card-${id}" onclick="openAgentApp('${id}')" style="cursor:pointer; margin:0; padding:10px 4px 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; background:var(--card); color:var(--text); ${border}">
             <img src="${ag.img}" alt="${app.label}" style="width:52px; height:52px; object-fit:contain; border-radius:10px; background:rgba(0,0,0,0.28); padding:3px;" />
-            <div style="font-size:10px; font-weight:800; color:var(--gold); line-height:1.15;">${app.rank}</div>
+            <div style="font-size:10px; font-weight:800; color:var(--gold); line-height:1.15;">${app.insignia} ${app.rank}</div>
             <div style="font-size:9.5px; font-weight:700; color:#fff; line-height:1.2; letter-spacing:-0.4px; white-space:nowrap;">${app.label}</div>
           </button>
         `;
@@ -1126,6 +1126,18 @@
       { id: 4, title: '마키 vs 티파 유튜브 쇼츠 추이 체크', owner: '클로드 (레오나)', done: true }
     ];
     let tasks = JSON.parse(localStorage.getItem('rugen_tasks') || 'null') || DEFAULT_TASKS;
+    // 2026-12-19 계급 개편(대장→대령·중장→소령·대위→중위·중위→중사): 저장된 작업 담당자 표기도 새 계급으로 이전
+    const OWNER_MIGRATION = {
+      '대장 아테나(지피티)': '대령 아테나(지피티)', '★4 대장 아테나': '대령 아테나(지피티)',
+      '중장 춘리(피클)': '소령 춘리(피클)', '★3 중장 춘리': '소령 춘리(피클)',
+      '대위 이오리(뮤즈)': '중위 이오리(뮤즈)', '대위 이오리': '중위 이오리(뮤즈)',
+      '중위 레오나(클로드)': '중사 레오나(클로드)', '중위 레오나': '중사 레오나(클로드)'
+    };
+    if (Array.isArray(tasks)) {
+      let migrated = false;
+      tasks.forEach(t => { if (t && OWNER_MIGRATION[t.owner]) { t.owner = OWNER_MIGRATION[t.owner]; migrated = true; } });
+      if (migrated) localStorage.setItem('rugen_tasks', JSON.stringify(tasks));
+    }
 
     function renderTasks() {
       const list = document.getElementById('taskList');
@@ -1202,16 +1214,16 @@
       if (/^(미루\s*:|총사령관)/.test(line)) {
         return '<span style="color:#f5c451; font-weight:800;">' + safe + '</span>';
       }
-      if (/^(대장 아테나|아테나\()/.test(line)) {
+      if (/^(대령 아테나|대장 아테나|아테나\()/.test(line)) {
         return '<span style="color:#ff8fb1; font-weight:700;">' + safe + '</span>';
       }
-      if (/^(중장 춘리|춘리\()/.test(line)) {
+      if (/^(소령 춘리|중장 춘리|춘리\()/.test(line)) {
         return '<span style="color:#6ee7b7; font-weight:700;">' + safe + '</span>';
       }
-      if (/^(대위 이오리|이오리\()/.test(line)) {
+      if (/^(중위 이오리|대위 이오리|이오리\()/.test(line)) {
         return '<span style="color:#fca5a5; font-weight:700;">' + safe + '</span>';
       }
-      if (/^(중위 레오나|레오나\()/.test(line)) {
+      if (/^(중사 레오나|중위 레오나|레오나\()/.test(line)) {
         return '<span style="color:#93c5fd; font-weight:700;">' + safe + '</span>';
       }
       if (/^([1-8]\.\s|🔥\sRUGEN)/.test(line)) {
