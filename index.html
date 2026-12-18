@@ -243,96 +243,89 @@
     .pill.athena { border-color: rgba(181, 123, 255, 0.45); background: rgba(181, 123, 255, 0.12); color: #d6b6ff; }
     .pill.mai { border-color: rgba(255, 127, 80, 0.45); background: rgba(255, 127, 80, 0.12); color: #ffb396; }
     .pill.chunli { border-color: rgba(63, 169, 255, 0.45); background: rgba(63, 169, 255, 0.12); color: #9cd2ff; }
-    /* 소위 쿨라(부이/vooy): 민트·아이스 블루 테마 */
+    /* 소위 쿨라(Vooy): 민트·아이스 블루 테마 */
     .pill.kula { border-color: rgba(110, 231, 255, 0.5); background: linear-gradient(135deg, rgba(110, 231, 255, 0.15), rgba(129, 255, 226, 0.13)); color: #a5f3ea; }
-    /* 5인 체제: 5번째 배지(중사 레오나)는 2열 전체의 정중앙에 대칭 배치 */
-    .pill-row .pill:nth-child(5) {
-      grid-column: 1 / -1;
-      justify-self: center;
-      width: calc(50% - (var(--pill-gap) / 2));
+    /* 총사령관 배지: 5명과 같은 pill 크기로 6칸 그리드 1번 칸 — 금테·크림슨 포인트 유지 */
+    .pill.commander {
+      border-color: rgba(245, 196, 81, 0.8);
+      background:
+        radial-gradient(120% 180% at 50% 0%, rgba(245, 196, 81, 0.28) 0%, rgba(245, 196, 81, 0) 55%),
+        linear-gradient(135deg, #9d1a26 0%, #5d0d16 52%, #2a1510 100%);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 16px rgba(245, 196, 81, 0.14), inset 0 1px 0 rgba(255, 240, 200, 0.25);
+      color: #ffe9ac;
+      cursor: default;
     }
-    /* 모바일 360~420px: 2×2 균등 배지에서 텍스트 줄바꿈·잘림 방지용 미세 조정 */
+    .pill.commander:active { transform: none; }
+    .pill.commander .cmd-stars { display: inline-flex; align-items: center; gap: 1px; flex-shrink: 0; }
+    .pill.commander .cmd-star {
+      display: block;
+      width: 12px;
+      height: 12px;
+      filter: drop-shadow(0 0 3px rgba(245, 196, 81, 0.65)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+    }
+    .pill.commander .cmd-name { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), 0 0 8px rgba(245, 196, 81, 0.35); }
+    /* 모바일 360~420px: 2×3 6칸 균등 그리드에서 텍스트 줄바꿈·잘림 방지용 미세 조정 */
     @media (max-width: 420px) {
       .pill-row { --pill-gap: 6px; }
       .pill { gap: 4px; padding: 6px 5px; font-size: 11px; letter-spacing: -0.25px; }
       .pill .pill-ins svg { height: 13.5px; width: auto; }
+      .pill.commander .cmd-star { width: 11px; height: 11px; }
     }
     @media (max-width: 370px) {
       .pill { gap: 3px; padding: 6px 1px; font-size: 10.5px; letter-spacing: -0.4px; }
       .pill .pill-ins svg { height: 11.5px; }
+      .pill.commander .cmd-star { width: 10px; height: 10px; }
     }
     /* 340px 미만의 극소형 화면에서는 2열이 너무 좁아 1열로 전환 (텍스트 잘림 방지) */
     @media (max-width: 339px) {
       .pill-row { grid-template-columns: 1fr; --pill-gap: 5px; }
-      .pill-row .pill:nth-child(5) { grid-column: auto; width: 100%; }
       .pill { gap: 4px; padding: 6px 8px; font-size: 11px; letter-spacing: -0.1px; }
       .pill .pill-ins svg { height: 13px; }
+      .pill.commander .cmd-star { width: 11px; height: 11px; }
     }
 
-    /* 하단 아바타 런처 카드: 윗줄 3칸 + 아랫줄 2칸 가운데 정렬 (넓은 화면은 5칸 한 줄) */
+    /* 하단 아바타 런처 카드: 한 줄 5칸 + 상반신 클로즈업 썸네일 */
     .agent-cards {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
       margin-bottom: 12px;
     }
-    .agent-cards .card { grid-column: span 2; }
-    .agent-cards .card:nth-child(4) { grid-column: 2 / span 2; }
-    .agent-cards .card:nth-child(5) { grid-column: 4 / span 2; }
-    @media (min-width: 480px) {
-      .agent-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-      .agent-cards .card,
-      .agent-cards .card:nth-child(4),
-      .agent-cards .card:nth-child(5) { grid-column: auto; }
+    .agent-cards .card { min-width: 0; margin: 0; padding: 6px 3px 7px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; text-align: center; background: var(--card); color: var(--text); }
+    .agent-cards .card-rank { font-size: 9.5px; gap: 3px; }
+    .card-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.32));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .card-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 10%;
+      transform: scale(1.8);
+      transform-origin: 50% 0%;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+    }
+    .card-app { font-size: 9px; font-weight: 700; color: #fff; line-height: 1.15; letter-spacing: -0.4px; white-space: nowrap; }
+    @media (max-width: 420px) {
+      .agent-cards { gap: 5px; }
+      .agent-cards .card { padding-left: 2px; padding-right: 2px; }
+      .card-app { font-size: 8.5px; letter-spacing: -0.5px; }
+    }
+    @media (max-width: 370px) {
+      .agent-cards { gap: 4px; }
+      .agent-cards .card { padding: 5px 1px 6px; gap: 3px; }
+      .agent-cards .card-rank { font-size: 9px; gap: 2px; }
+      .card-app { font-size: 8.2px; letter-spacing: -0.4px; }
     }
 
     /* 총사령관 배지 & 한국군식 SVG 계급장 */
-    .commander-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 2px 0 10px;
-    }
-    .commander-badge {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 8px 18px 8px 15px;
-      border-radius: 999px;
-      background:
-        radial-gradient(120% 180% at 50% 0%, rgba(245, 196, 81, 0.28) 0%, rgba(245, 196, 81, 0) 55%),
-        linear-gradient(135deg, #9d1a26 0%, #5d0d16 52%, #2a1510 100%);
-      border: 1.5px solid rgba(245, 196, 81, 0.78);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 24px rgba(245, 196, 81, 0.16), inset 0 1px 0 rgba(255, 240, 200, 0.28);
-      color: #ffe9ac;
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: 0.01em;
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .commander-badge::before {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      border-radius: 999px;
-      border: 1px solid rgba(245, 196, 81, 0.22);
-      pointer-events: none;
-    }
-    .commander-badge .cmd-stars {
-      display: inline-flex;
-      align-items: center;
-      gap: 1px;
-      flex-shrink: 0;
-    }
-    .commander-badge .cmd-star {
-      display: block;
-      filter: drop-shadow(0 0 4px rgba(245, 196, 81, 0.65)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
-    }
-    .commander-badge .cmd-name {
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), 0 0 10px rgba(245, 196, 81, 0.35);
-    }
     .insignia { display: inline-block; vertical-align: middle; flex-shrink: 0; }
     .pill { align-items: center; white-space: nowrap; flex-wrap: nowrap; }
     .pill .pill-ins { display: inline-flex; align-items: center; flex-shrink: 0; }
@@ -987,13 +980,8 @@
       <div class="card">
         <h2 class="hero-title">총사령관 미루 님, <span>지휘부 5명</span>이 순찰 중입니다</h2>
         <p class="hero-desc">SD 아바타가 단일 RUGEN 아레나를 순찰합니다. 아래 카드를 누르면 해당 AI 앱이 바로 열려요.</p>
-        <div class="commander-wrap">
-          <div class="commander-badge" id="commanderBadge" aria-label="미루 총사령관님">
-            <span class="cmd-stars" id="cmdStars" aria-hidden="true"></span>
-            <span class="cmd-name">미루 총사령관님</span>
-          </div>
-        </div>
         <div class="pill-row">
+          <div class="pill commander" id="commanderBadge" aria-label="미루 총사령관님"><span class="cmd-stars" id="cmdStars" aria-hidden="true"></span><span class="cmd-name">미루 총사령관님</span></div>
           <button class="pill athena" onclick="focusAgent('gpt')"><span class="pill-ins" data-ins="gpt" aria-hidden="true"></span>대령 · 아테나(GPT)</button>
           <button class="pill chunli" onclick="focusAgent('dongmu')"><span class="pill-ins" data-ins="dongmu" aria-hidden="true"></span>소령 · 춘리(Pickle)</button>
           <button class="pill iori" onclick="focusAgent('muse')"><span class="pill-ins" data-ins="muse" aria-hidden="true"></span>중위 · 이오리(Muse)</button>
@@ -1106,7 +1094,7 @@
       gpt: {
         id: 'gpt',
         name: '대령 · 아테나(GPT)',
-        short: '아테나(GPT)',
+        short: '아테나',
         role: '대령 · Lua 스크립트 · 코드 · 작전 총괄',
         img: 'athena.png',
         quote: '충성! 총사령관 미루 님, 대령 아테나 출격 대기 중입니다!',
@@ -1116,7 +1104,7 @@
       dongmu: {
         id: 'dongmu',
         name: '소령 · 춘리(Pickle)',
-        short: '춘리(Pickle)',
+        short: '춘리',
         role: '소령 · 자료 조사 · 파일·배치 · 지표 분석',
         img: 'chunli.png',
         quote: '충성! 소령 춘리, 링크부터 .bat·조회수 분석까지 싹 챙기고 있습니다!',
@@ -1126,7 +1114,7 @@
       muse: {
         id: 'muse',
         name: '중위 · 이오리(Muse)',
-        short: '이오리(Muse)',
+        short: '이오리',
         role: '중위 · 연출 · 배경 프레임 · 시각 콘셉트',
         img: 'iori.png',
         quote: '충성! 중위 이오리, 크림슨 네온 켜고 대기 중입니다.',
@@ -1136,7 +1124,7 @@
       kula: {
         id: 'kula',
         name: '소위 · 쿨라(Vooy)',
-        short: '쿨라(Vooy)',
+        short: '쿨라',
         role: '소위 · 일상 AI 비서 · 검색·약속·장보기 보조',
         img: 'kula.png',
         quote: '충성! 소위 쿨라, 다이아몬드 브리즈로 임무 개시합니다!',
@@ -1146,7 +1134,7 @@
       claude: {
         id: 'claude',
         name: '중사 · 레오나(Claude)',
-        short: '레오나(Claude)',
+        short: '레오나',
         role: '중사 · 문서 정리 · 대본·제목 카피 · 구조 설계',
         img: 'leona.png',
         quote: '충성! 중사 레오나, 임무 수신 완료했습니다.',
@@ -1231,7 +1219,7 @@
     function initRankInsignia() {
       const stars = document.getElementById('cmdStars');
       if (stars) {
-        stars.innerHTML = new Array(4).fill(0).map(() => `<svg class="cmd-star" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-star"/></svg>`).join('');
+        stars.innerHTML = new Array(4).fill(0).map(() => `<svg class="cmd-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-star"/></svg>`).join('');
       }
       document.querySelectorAll('.pill-ins[data-ins]').forEach(el => {
         el.innerHTML = insigniaSVG(el.dataset.ins, 17);
@@ -1255,10 +1243,10 @@
         const isSel = id === focusedAgentId;
         const border = isSel ? 'border-color:rgba(245,196,81,0.8); box-shadow:0 0 0 1px rgba(245,196,81,0.3);' : '';
         return `
-          <button type="button" class="card" id="card-${id}" onclick="openAgentApp('${id}')" style="cursor:pointer; margin:0; padding:10px 4px 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; background:var(--card); color:var(--text); ${border}">
-            <img src="${ag.img}" alt="${app.label}" style="width:52px; height:52px; object-fit:contain; border-radius:10px; background:rgba(0,0,0,0.28); padding:3px;" />
-            <div class="card-rank">${insigniaSVG(id, 13)}<span>${app.rank}</span></div>
-            <div style="font-size:9.5px; font-weight:700; color:#fff; line-height:1.2; letter-spacing:-0.4px; white-space:nowrap;">${app.label}</div>
+          <button type="button" class="card" id="card-${id}" onclick="openAgentApp('${id}')" style="cursor:pointer; ${border}">
+            <div class="card-thumb"><img src="${ag.img}" alt="${app.label}" /></div>
+            <div class="card-rank">${insigniaSVG(id, 11)}<span>${app.rank}</span></div>
+            <div class="card-app">${app.label}</div>
           </button>
         `;
       }).join('');
