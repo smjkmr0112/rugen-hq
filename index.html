@@ -211,9 +211,10 @@
       line-height: 1.45;
     }
     .pill-row {
+      --pill-gap: 7px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
+      gap: var(--pill-gap);
       width: 100%;
       max-width: 440px;
       margin: 0 auto;
@@ -242,9 +243,17 @@
     .pill.athena { border-color: rgba(181, 123, 255, 0.45); background: rgba(181, 123, 255, 0.12); color: #d6b6ff; }
     .pill.mai { border-color: rgba(255, 127, 80, 0.45); background: rgba(255, 127, 80, 0.12); color: #ffb396; }
     .pill.chunli { border-color: rgba(63, 169, 255, 0.45); background: rgba(63, 169, 255, 0.12); color: #9cd2ff; }
+    /* 소위 쿨라(부이/vooy): 민트·아이스 블루 테마 */
+    .pill.kula { border-color: rgba(110, 231, 255, 0.5); background: linear-gradient(135deg, rgba(110, 231, 255, 0.15), rgba(129, 255, 226, 0.13)); color: #a5f3ea; }
+    /* 5인 체제: 5번째 배지(중사 레오나)는 2열 전체의 정중앙에 대칭 배치 */
+    .pill-row .pill:nth-child(5) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - (var(--pill-gap) / 2));
+    }
     /* 모바일 360~420px: 2×2 균등 배지에서 텍스트 줄바꿈·잘림 방지용 미세 조정 */
     @media (max-width: 420px) {
-      .pill-row { gap: 6px; }
+      .pill-row { --pill-gap: 6px; }
       .pill { gap: 4px; padding: 6px 5px; font-size: 11px; letter-spacing: -0.25px; }
       .pill .pill-ins svg { height: 13.5px; width: auto; }
     }
@@ -254,9 +263,27 @@
     }
     /* 340px 미만의 극소형 화면에서는 2열이 너무 좁아 1열로 전환 (텍스트 잘림 방지) */
     @media (max-width: 339px) {
-      .pill-row { grid-template-columns: 1fr; gap: 5px; }
+      .pill-row { grid-template-columns: 1fr; --pill-gap: 5px; }
+      .pill-row .pill:nth-child(5) { grid-column: auto; width: 100%; }
       .pill { gap: 4px; padding: 6px 8px; font-size: 11px; letter-spacing: -0.1px; }
       .pill .pill-ins svg { height: 13px; }
+    }
+
+    /* 하단 아바타 런처 카드: 윗줄 3칸 + 아랫줄 2칸 가운데 정렬 (넓은 화면은 5칸 한 줄) */
+    .agent-cards {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .agent-cards .card { grid-column: span 2; }
+    .agent-cards .card:nth-child(4) { grid-column: 2 / span 2; }
+    .agent-cards .card:nth-child(5) { grid-column: 4 / span 2; }
+    @media (min-width: 480px) {
+      .agent-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .agent-cards .card,
+      .agent-cards .card:nth-child(4),
+      .agent-cards .card:nth-child(5) { grid-column: auto; }
     }
 
     /* 총사령관 배지 & 한국군식 SVG 계급장 */
@@ -942,7 +969,7 @@
       </div>
       <div class="top-actions">
         <button class="live-pill" id="installBtn" onclick="installApp()" style="cursor:pointer;">📲 앱 설치</button>
-        <div class="live-pill"><span class="live-dot"></span><span id="modeBadge">4명 순찰 중</span></div>
+        <div class="live-pill"><span class="live-dot"></span><span id="modeBadge">5명 순찰 중</span></div>
         <button class="lock-btn" id="lockNowBtn" type="button" title="다시 잠금" onclick="lockNow()">🔒 잠금</button>
         <button class="icon-btn" id="openSettingsBtn" title="API 키 설정">⚙️</button>
       </div>
@@ -958,8 +985,8 @@
     <!-- 1. STAGE MAP -->
     <section class="panel active" id="panel-map">
       <div class="card">
-        <h2 class="hero-title">총사령관 미루 님, <span>지휘부 4명</span>이 순찰 중입니다</h2>
-        <p class="hero-desc">SD 아바타가 단일 RUGEN 아레나를 순찰합니다. 아래 4칸 카드를 누르면 해당 AI 앱이 바로 열려요.</p>
+        <h2 class="hero-title">총사령관 미루 님, <span>지휘부 5명</span>이 순찰 중입니다</h2>
+        <p class="hero-desc">SD 아바타가 단일 RUGEN 아레나를 순찰합니다. 아래 카드를 누르면 해당 AI 앱이 바로 열려요.</p>
         <div class="commander-wrap">
           <div class="commander-badge" id="commanderBadge" aria-label="미루 총사령관님">
             <span class="cmd-stars" id="cmdStars" aria-hidden="true"></span>
@@ -967,10 +994,11 @@
           </div>
         </div>
         <div class="pill-row">
-          <button class="pill athena" onclick="focusAgent('gpt')"><span class="pill-ins" data-ins="gpt" aria-hidden="true"></span>대령 · 아테나(지피티)</button>
-          <button class="pill chunli" onclick="focusAgent('dongmu')"><span class="pill-ins" data-ins="dongmu" aria-hidden="true"></span>소령 · 춘리(피클)</button>
-          <button class="pill iori" onclick="focusAgent('muse')"><span class="pill-ins" data-ins="muse" aria-hidden="true"></span>중위 · 이오리(뮤즈)</button>
-          <button class="pill mai" onclick="focusAgent('claude')"><span class="pill-ins" data-ins="claude" aria-hidden="true"></span>중사 · 레오나(클로드)</button>
+          <button class="pill athena" onclick="focusAgent('gpt')"><span class="pill-ins" data-ins="gpt" aria-hidden="true"></span>대령 · 아테나(GPT)</button>
+          <button class="pill chunli" onclick="focusAgent('dongmu')"><span class="pill-ins" data-ins="dongmu" aria-hidden="true"></span>소령 · 춘리(Pickle)</button>
+          <button class="pill iori" onclick="focusAgent('muse')"><span class="pill-ins" data-ins="muse" aria-hidden="true"></span>중위 · 이오리(Muse)</button>
+          <button class="pill kula" onclick="focusAgent('kula')"><span class="pill-ins" data-ins="kula" aria-hidden="true"></span>소위 · 쿨라(Vooy)</button>
+          <button class="pill mai" onclick="focusAgent('claude')"><span class="pill-ins" data-ins="claude" aria-hidden="true"></span>중사 · 레오나(Claude)</button>
         </div>
       </div>
 
@@ -978,14 +1006,14 @@
         <img class="stage-img" src="stage.jpg?v=2" alt="RUGEN 단일 아레나" />
       </div>
 
-      <div id="charCardsList" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-bottom:12px;"></div>
+      <div id="charCardsList" class="agent-cards"></div>
     </section>
 
     <!-- 2. MEETING ROOM -->
     <section class="panel" id="panel-meeting">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-          <h2 class="hero-title" style="margin:0;">🏛️ 4인 작전 <span>회의실</span></h2>
+          <h2 class="hero-title" style="margin:0;">🏛️ 5인 작전 <span>회의실</span></h2>
           <div style="display:flex; gap:6px;">
             <button class="chip-btn" onclick="scrollDocsBottom()" style="font-weight:700;">⬇️ 최신글</button>
             <button class="chip-btn" onclick="reloadDocsFrame()" style="font-weight:700;">🔄 새로고침</button>
@@ -1004,11 +1032,12 @@
         <p class="hero-desc">진행 중인 작업과 담당 비서를 관리해요. 브라우저에 자동 저장됩니다.</p>
         <div class="input-row" style="margin-bottom:8px;">
           <input type="text" id="taskInput" placeholder="새 작업 입력 (예: 춘리 vs 마이 2:2 녹화)" />
-          <select id="taskOwner" style="width:130px; flex-shrink:0;">
-            <option value="대령 아테나(지피티)">대령 아테나</option>
-            <option value="소령 춘리(피클)">소령 춘리</option>
-            <option value="중위 이오리(뮤즈)">중위 이오리</option>
-            <option value="중사 레오나(클로드)">중사 레오나</option>
+          <select id="taskOwner" style="width:158px; flex-shrink:0; font-size:13px; padding:10px 8px;">
+            <option value="대령 아테나(GPT)">대령 아테나(GPT)</option>
+            <option value="소령 춘리(Pickle)">소령 춘리(Pickle)</option>
+            <option value="중위 이오리(Muse)">중위 이오리(Muse)</option>
+            <option value="소위 쿨라(Vooy)">소위 쿨라(Vooy)</option>
+            <option value="중사 레오나(Claude)">중사 레오나(Claude)</option>
           </select>
         </div>
         <button class="btn btn-gold" style="width:100%;" onclick="addTask()">+ 작업 추가</button>
@@ -1056,13 +1085,13 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h3>⚙️ 실시간 AI 연결 설정 (선택)</h3>
-      <p>비워 두셔도 4인 전략 회의실과 스테이지는 그대로 작동해요. 실제 라이브 답변을 원할 때만 개인 API 키를 브라우저(localStorage)에 저장할 수 있습니다.</p>
+      <p>비워 두셔도 5인 전략 회의실과 스테이지는 그대로 작동해요. 실제 라이브 답변을 원할 때만 개인 API 키를 브라우저(localStorage)에 저장할 수 있습니다.</p>
       <div class="field">
-        <label>OpenAI API Key (챗지피티 · 아테나)</label>
+        <label>OpenAI API Key (ChatGPT · 아테나)</label>
         <input type="text" id="keyOpenAI" placeholder="sk-..." />
       </div>
       <div class="field">
-        <label>Anthropic API Key (클로드 · 마이)</label>
+        <label>Anthropic API Key (Claude · 레오나)</label>
         <input type="text" id="keyClaude" placeholder="sk-ant-..." />
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
@@ -1074,25 +1103,45 @@
 
   <script>
     const AGENTS = {
-      muse: {
-        id: 'muse',
-        name: '중위 · 이오리(muse)',
-        short: '이오리(muse)',
-        role: '중위 · 연출 · 배경 프레임 · 시각 콘셉트',
-        img: 'iori.png',
-        quote: '충성! 중위 이오리, 크림슨 네온 켜고 대기 중입니다.',
-        greeting: '중위 이오리! 🔥',
-        x: 47, y: 48
-      },
       gpt: {
         id: 'gpt',
-        name: '대령 · 아테나(gpt)',
-        short: '아테나(gpt)',
+        name: '대령 · 아테나(GPT)',
+        short: '아테나(GPT)',
         role: '대령 · Lua 스크립트 · 코드 · 작전 총괄',
         img: 'athena.png',
         quote: '충성! 총사령관 미루 님, 대령 아테나 출격 대기 중입니다!',
         greeting: '대령 아테나! ✨',
-        x: 26, y: 31
+        x: 26, y: 44
+      },
+      dongmu: {
+        id: 'dongmu',
+        name: '소령 · 춘리(Pickle)',
+        short: '춘리(Pickle)',
+        role: '소령 · 자료 조사 · 파일·배치 · 지표 분석',
+        img: 'chunli.png',
+        quote: '충성! 소령 춘리, 링크부터 .bat·조회수 분석까지 싹 챙기고 있습니다!',
+        greeting: '소령 춘리! ⚡',
+        x: 38, y: 64
+      },
+      muse: {
+        id: 'muse',
+        name: '중위 · 이오리(Muse)',
+        short: '이오리(Muse)',
+        role: '중위 · 연출 · 배경 프레임 · 시각 콘셉트',
+        img: 'iori.png',
+        quote: '충성! 중위 이오리, 크림슨 네온 켜고 대기 중입니다.',
+        greeting: '중위 이오리! 🔥',
+        x: 50, y: 36
+      },
+      kula: {
+        id: 'kula',
+        name: '소위 · 쿨라(Vooy)',
+        short: '쿨라(Vooy)',
+        role: '소위 · 일상 AI 비서 · 검색·약속·장보기 보조',
+        img: 'kula.png',
+        quote: '충성! 소위 쿨라, 다이아몬드 브리즈로 임무 개시합니다!',
+        greeting: '소위 쿨라! ❄️',
+        x: 62, y: 64
       },
       claude: {
         id: 'claude',
@@ -1102,17 +1151,7 @@
         img: 'leona.png',
         quote: '충성! 중사 레오나, 임무 수신 완료했습니다.',
         greeting: '중사 레오나! 💙',
-        x: 72, y: 34
-      },
-      dongmu: {
-        id: 'dongmu',
-        name: '소령 · 춘리(pickle)',
-        short: '춘리(pickle)',
-        role: '소령 · 자료 조사 · 파일·배치 · 지표 분석',
-        img: 'chunli.png',
-        quote: '충성! 소령 춘리, 링크부터 .bat·조회수 분석까지 싹 챙기고 있습니다!',
-        greeting: '소령 춘리! ⚡',
-        x: 54, y: 54
+        x: 74, y: 44
       }
     };
 
@@ -1128,6 +1167,9 @@
       if (id === 'muse') { // 중위: 다이아몬드 2개
         return `<svg class="insignia" width="${Math.round(h * 32 / 24)}" height="${h}" viewBox="0 0 32 24" aria-hidden="true" focusable="false">${use('ic-diamond', 0, 0, 14, 24)}${use('ic-diamond', 18, 0, 14, 24)}</svg>`;
       }
+      if (id === 'kula') { // 소위: 다이아몬드 1개
+        return `<svg class="insignia" width="${Math.round(h * 14 / 24)}" height="${h}" viewBox="0 0 14 24" aria-hidden="true" focusable="false">${use('ic-diamond', 0, 0, 14, 24)}</svg>`;
+      }
       if (id === 'claude') { // 중사: 갈매기 2줄
         return `<svg class="insignia" width="${Math.round(h * 24 / 28)}" height="${h}" viewBox="0 0 24 28" aria-hidden="true" focusable="false">${use('ic-chevron', 0, 0, 24, 13)}${use('ic-chevron', 0, 15, 24, 13)}</svg>`;
       }
@@ -1135,14 +1177,15 @@
     }
 
     const ZONES = {
-      arena:   { label: '중앙 아레나', points: [[40,42],[60,42],[40,58],[60,58]] },
-      meeting: { label: '중앙 아레나', points: [[40,42],[60,42],[40,58],[60,58]] }
+      arena:   { label: '중앙 아레나', points: [[38,34],[62,34],[28,68],[50,68],[72,68]] },
+      meeting: { label: '중앙 아레나', points: [[38,34],[62,34],[28,68],[50,68],[72,68]] }
     };
 
     const ALL_WAYPOINTS = [
-      [34,42],[50,36],[66,42],
-      [32,52],[50,49],[68,52],
-      [38,62],[52,63],[63,60]
+      [26,42],[50,36],[74,42],
+      [28,58],[50,50],[72,58],
+      [32,66],[52,64],[68,64],
+      [40,44],[60,44],[56,56],[44,56]
     ];
 
     let roaming = true;
@@ -1178,10 +1221,11 @@
     }
 
     const AGENT_APPS = {
-      gpt:    { rank: '대령', label: '아테나(ChatGPT)', url: 'intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end' },
-      dongmu: { rank: '소령', label: '춘리(피클)',     url: 'intent://#Intent;scheme=pickle;package=com.pickle.client;end' },
-      muse:   { rank: '중위', label: '이오리(뮤즈)',   url: 'intent://#Intent;action=android.intent.action.ASSIST;package=com.facebook.aura;S.browser_fallback_url=https%3A%2F%2Fmuse.ai%2F;end' },
-      claude: { rank: '중사', label: '레오나(클로드)', url: 'intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end' }
+      gpt:    { rank: '대령', label: '아테나(GPT)',   url: 'intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end' },
+      dongmu: { rank: '소령', label: '춘리(Pickle)',  url: 'intent://#Intent;scheme=pickle;package=com.pickle.client;end' },
+      muse:   { rank: '중위', label: '이오리(Muse)',  url: 'intent://#Intent;action=android.intent.action.ASSIST;package=com.facebook.aura;S.browser_fallback_url=https%3A%2F%2Fmuse.ai%2F;end' },
+      kula:   { rank: '소위', label: '쿨라(Vooy)',    url: 'intent://#Intent;package=com.vooy.mobile;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.vooy.mobile;end' },
+      claude: { rank: '중사', label: '레오나(Claude)', url: 'intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end' }
     };
 
     function initRankInsignia() {
@@ -1193,7 +1237,7 @@
         el.innerHTML = insigniaSVG(el.dataset.ins, 17);
       });
     }
-    const AGENT_ORDER = ['gpt', 'dongmu', 'muse', 'claude'];
+    const AGENT_ORDER = ['gpt', 'dongmu', 'muse', 'kula', 'claude'];
     let focusedAgentId = 'gpt';
 
     function openAgentApp(id) {
@@ -1259,7 +1303,7 @@
 
     function startRoaming() {
       roaming = true;
-      document.getElementById('modeBadge').textContent = '4명 순찰 중';
+      document.getElementById('modeBadge').textContent = '5명 순찰 중';
       stepRoam();
       clearInterval(roamTimer);
       roamTimer = setInterval(stepRoam, 3400);
@@ -1293,18 +1337,18 @@
 
     // Workshop Tasks
     const DEFAULT_TASKS = [
-      { id: 1, title: 'RUGEN 로스터 1,000명 채우기 (현재 960명)', owner: '춘리', done: false },
-      { id: 2, title: '2Catgirl vs 2 여성격투가 9:16 영상 제작', owner: '뮤즈 (이오리)', done: false },
-      { id: 3, title: '32강 토너먼트 menu.sff 최종 마감', owner: '챗지피티 (아테나)', done: false },
-      { id: 4, title: '마키 vs 티파 유튜브 쇼츠 추이 체크', owner: '클로드 (레오나)', done: true }
+      { id: 1, title: 'RUGEN 로스터 1,000명 채우기 (현재 960명)', owner: '소령 춘리(Pickle)', done: false },
+      { id: 2, title: '2Catgirl vs 2 여성격투가 9:16 영상 제작', owner: '중위 이오리(Muse)', done: false },
+      { id: 3, title: '32강 토너먼트 menu.sff 최종 마감', owner: '대령 아테나(GPT)', done: false },
+      { id: 4, title: '마키 vs 티파 유튜브 쇼츠 추이 체크', owner: '중사 레오나(Claude)', done: true }
     ];
     let tasks = JSON.parse(localStorage.getItem('rugen_tasks') || 'null') || DEFAULT_TASKS;
-    // 2026-12-19 계급 개편(대장→대령·중장→소령·대위→중위·중위→중사): 저장된 작업 담당자 표기도 새 계급으로 이전
+    // 2026-12-19 계급 개편(대장→대령·중장→소령·대위→중위·중위→중사) + 앱 영문 표기 통일(GPT·Pickle·Muse·Vooy·Claude): 저장된 작업 담당자 표기도 새 표기로 이전
     const OWNER_MIGRATION = {
-      '대장 아테나(지피티)': '대령 아테나(지피티)', '★4 대장 아테나': '대령 아테나(지피티)',
-      '중장 춘리(피클)': '소령 춘리(피클)', '★3 중장 춘리': '소령 춘리(피클)',
-      '대위 이오리(뮤즈)': '중위 이오리(뮤즈)', '대위 이오리': '중위 이오리(뮤즈)',
-      '중위 레오나(클로드)': '중사 레오나(클로드)', '중위 레오나': '중사 레오나(클로드)'
+      '대장 아테나(지피티)': '대령 아테나(GPT)', '★4 대장 아테나': '대령 아테나(GPT)', '대령 아테나(지피티)': '대령 아테나(GPT)', '챗지피티 (아테나)': '대령 아테나(GPT)', '아테나': '대령 아테나(GPT)',
+      '중장 춘리(피클)': '소령 춘리(Pickle)', '★3 중장 춘리': '소령 춘리(Pickle)', '소령 춘리(피클)': '소령 춘리(Pickle)', '춘리': '소령 춘리(Pickle)',
+      '대위 이오리(뮤즈)': '중위 이오리(Muse)', '대위 이오리': '중위 이오리(Muse)', '중위 이오리(뮤즈)': '중위 이오리(Muse)', '뮤즈 (이오리)': '중위 이오리(Muse)', '이오리': '중위 이오리(Muse)',
+      '중위 레오나(클로드)': '중사 레오나(Claude)', '중위 레오나': '중사 레오나(Claude)', '중사 레오나(클로드)': '중사 레오나(Claude)', '클로드 (레오나)': '중사 레오나(Claude)', '레오나': '중사 레오나(Claude)'
     };
     if (Array.isArray(tasks)) {
       let migrated = false;
@@ -1387,16 +1431,19 @@
       if (/^(미루\s*:|총사령관)/.test(line)) {
         return '<span style="color:#f5c451; font-weight:800;">' + safe + '</span>';
       }
-      if (/^(대령 아테나|대장 아테나|아테나\()/.test(line)) {
+      if (/^(대령 아테나|대장 아테나|아테나\s*[:(]|GPT\b)/.test(line)) {
         return '<span style="color:#ff8fb1; font-weight:700;">' + safe + '</span>';
       }
-      if (/^(소령 춘리|중장 춘리|춘리\()/.test(line)) {
+      if (/^(소령 춘리|중장 춘리|춘리\s*[:(]|Pickle\b)/.test(line)) {
         return '<span style="color:#6ee7b7; font-weight:700;">' + safe + '</span>';
       }
-      if (/^(중위 이오리|대위 이오리|이오리\()/.test(line)) {
+      if (/^(중위 이오리|대위 이오리|이오리\s*[:(]|Muse\b)/.test(line)) {
         return '<span style="color:#fca5a5; font-weight:700;">' + safe + '</span>';
       }
-      if (/^(중사 레오나|중위 레오나|레오나\()/.test(line)) {
+      if (/^(소위 쿨라|쿨라\s*[:(]|Vooy\b|Kula\b)/.test(line)) {
+        return '<span style="color:#7ef0e0; font-weight:700;">' + safe + '</span>';
+      }
+      if (/^(중사 레오나|중위 레오나|레오나\s*[:(]|Claude\b)/.test(line)) {
         return '<span style="color:#93c5fd; font-weight:700;">' + safe + '</span>';
       }
       if (/^([1-8]\.\s|🔥\sRUGEN)/.test(line)) {

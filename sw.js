@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rugen-hq-v7';
+const CACHE_NAME = 'rugen-hq-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './athena.png',
   './leona.png',
   './chunli.png',
+  './kula.png',
   './icon-192.png',
   './icon-512.png'
 ];
