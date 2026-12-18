@@ -235,6 +235,70 @@
     .pill.mai { border-color: rgba(255, 127, 80, 0.45); background: rgba(255, 127, 80, 0.12); color: #ffb396; }
     .pill.chunli { border-color: rgba(63, 169, 255, 0.45); background: rgba(63, 169, 255, 0.12); color: #9cd2ff; }
 
+    /* 총사령관 배지 & 한국군식 SVG 계급장 */
+    .commander-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 2px 0 10px;
+    }
+    .commander-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 18px 8px 15px;
+      border-radius: 999px;
+      background:
+        radial-gradient(120% 180% at 50% 0%, rgba(245, 196, 81, 0.28) 0%, rgba(245, 196, 81, 0) 55%),
+        linear-gradient(135deg, #9d1a26 0%, #5d0d16 52%, #2a1510 100%);
+      border: 1.5px solid rgba(245, 196, 81, 0.78);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 24px rgba(245, 196, 81, 0.16), inset 0 1px 0 rgba(255, 240, 200, 0.28);
+      color: #ffe9ac;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .commander-badge::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 196, 81, 0.22);
+      pointer-events: none;
+    }
+    .commander-badge .cmd-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      flex-shrink: 0;
+    }
+    .commander-badge .cmd-star {
+      display: block;
+      filter: drop-shadow(0 0 4px rgba(245, 196, 81, 0.65)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+    }
+    .commander-badge .cmd-name {
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), 0 0 10px rgba(245, 196, 81, 0.35);
+    }
+    .insignia { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .pill { align-items: center; white-space: nowrap; }
+    .pill .pill-ins { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .pill .insignia { display: block; }
+    .card-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .card-rank .insignia { display: block; }
+
     /* Isometric Stage Map */
     .stage-wrap {
       position: relative;
@@ -764,6 +828,59 @@
   </script>
 </head>
 <body class="locked">
+  <!-- 한국군 계급장 SVG symbol 정의 (무궁화·다이아몬드·갈매기·별) -->
+  <svg id="hqDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute; width:0; height:0; overflow:hidden;">
+    <defs>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff4bf"/>
+        <stop offset="0.45" stop-color="#f7c948"/>
+        <stop offset="1" stop-color="#c18410"/>
+      </linearGradient>
+      <linearGradient id="g-gold-ctr" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe07a"/>
+        <stop offset="1" stop-color="#a86a08"/>
+      </linearGradient>
+      <linearGradient id="g-silver-l" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#c3cfdd"/>
+      </linearGradient>
+      <linearGradient id="g-silver-r" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a9b8ca"/>
+        <stop offset="1" stop-color="#6f7f93"/>
+      </linearGradient>
+      <linearGradient id="g-silver" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="0.5" stop-color="#dbe4ee"/>
+        <stop offset="1" stop-color="#8c9aac"/>
+      </linearGradient>
+    </defs>
+    <!-- 별 (총사령관 4성) -->
+    <symbol id="ic-star" viewBox="0 0 24 24">
+      <path d="M12 2 L14.65 8.36 L21.51 8.91 L16.28 13.39 L17.88 20.09 L12 16.5 L6.12 20.09 L7.72 13.39 L2.49 8.91 L9.35 8.36 Z" fill="url(#g-gold)" stroke="#8a5a08" stroke-width="0.6" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 무궁화 (대령 3개 · 소령 1개) -->
+    <symbol id="ic-flower" viewBox="0 0 24 24">
+      <g fill="url(#g-gold)" stroke="#8a5a08" stroke-width="0.55" stroke-opacity="0.85">
+        <circle cx="12" cy="7.3" r="4.4"/>
+        <circle cx="16.47" cy="10.55" r="4.4"/>
+        <circle cx="14.76" cy="15.8" r="4.4"/>
+        <circle cx="9.24" cy="15.8" r="4.4"/>
+        <circle cx="7.53" cy="10.55" r="4.4"/>
+      </g>
+      <circle cx="12" cy="12" r="2.5" fill="url(#g-gold-ctr)" stroke="#7a4b05" stroke-width="0.6"/>
+      <circle cx="12" cy="12" r="1" fill="#fff3b8"/>
+    </symbol>
+    <!-- 다이아몬드 (중위 2개) -->
+    <symbol id="ic-diamond" viewBox="0 0 14 24">
+      <path d="M7 1 L7 23 L0.7 12 Z" fill="url(#g-silver-l)" stroke="#5c6a7c" stroke-width="0.7" stroke-linejoin="round"/>
+      <path d="M7 1 L13.3 12 L7 23 Z" fill="url(#g-silver-r)" stroke="#5c6a7c" stroke-width="0.7" stroke-linejoin="round"/>
+      <path d="M7 3.4 L11.2 12 L7 20.6 L2.8 12 Z" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="0.55"/>
+    </symbol>
+    <!-- 갈매기 (부사관 중사 2줄) -->
+    <symbol id="ic-chevron" viewBox="0 0 24 14">
+      <path d="M2 1.5 L12 9.7 L22 1.5 L22 5.1 L12 13.3 L2 5.1 Z" fill="url(#g-silver)" stroke="#56647a" stroke-width="0.6" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
   <!-- Lock Screen -->
   <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
     <div class="lock-card" id="lockCard">
@@ -822,11 +939,17 @@
       <div class="card">
         <h2 class="hero-title">총사령관 미루 님, <span>지휘부 4명</span>이 순찰 중입니다</h2>
         <p class="hero-desc">SD 아바타가 단일 RUGEN 아레나를 순찰합니다. 아래 4칸 카드를 누르면 해당 AI 앱이 바로 열려요.</p>
+        <div class="commander-wrap">
+          <div class="commander-badge" id="commanderBadge" aria-label="미루 총사령관님">
+            <span class="cmd-stars" id="cmdStars" aria-hidden="true"></span>
+            <span class="cmd-name">미루 총사령관님</span>
+          </div>
+        </div>
         <div class="pill-row">
-          <button class="pill athena" onclick="focusAgent('gpt')">🌺🌺🌺 대령 · 아테나(지피티)</button>
-          <button class="pill chunli" onclick="focusAgent('dongmu')">🌺 소령 · 춘리(피클)</button>
-          <button class="pill iori" onclick="focusAgent('muse')">🎖️ 중위 · 이오리(뮤즈)</button>
-          <button class="pill mai" onclick="focusAgent('claude')">🎖️ 중사 · 레오나(클로드)</button>
+          <button class="pill athena" onclick="focusAgent('gpt')"><span class="pill-ins" data-ins="gpt" aria-hidden="true"></span>대령 · 아테나(지피티)</button>
+          <button class="pill chunli" onclick="focusAgent('dongmu')"><span class="pill-ins" data-ins="dongmu" aria-hidden="true"></span>소령 · 춘리(피클)</button>
+          <button class="pill iori" onclick="focusAgent('muse')"><span class="pill-ins" data-ins="muse" aria-hidden="true"></span>중위 · 이오리(뮤즈)</button>
+          <button class="pill mai" onclick="focusAgent('claude')"><span class="pill-ins" data-ins="claude" aria-hidden="true"></span>중사 · 레오나(클로드)</button>
         </div>
       </div>
 
@@ -861,10 +984,10 @@
         <div class="input-row" style="margin-bottom:8px;">
           <input type="text" id="taskInput" placeholder="새 작업 입력 (예: 춘리 vs 마이 2:2 녹화)" />
           <select id="taskOwner" style="width:130px; flex-shrink:0;">
-            <option value="대령 아테나(지피티)">🌺🌺🌺 대령 아테나</option>
-            <option value="소령 춘리(피클)">🌺 소령 춘리</option>
-            <option value="중위 이오리(뮤즈)">🎖️ 중위 이오리</option>
-            <option value="중사 레오나(클로드)">🎖️ 중사 레오나</option>
+            <option value="대령 아테나(지피티)">대령 아테나</option>
+            <option value="소령 춘리(피클)">소령 춘리</option>
+            <option value="중위 이오리(뮤즈)">중위 이오리</option>
+            <option value="중사 레오나(클로드)">중사 레오나</option>
           </select>
         </div>
         <button class="btn btn-gold" style="width:100%;" onclick="addTask()">+ 작업 추가</button>
@@ -932,9 +1055,9 @@
     const AGENTS = {
       muse: {
         id: 'muse',
-        name: '🎖️ 중위 · 이오리(muse)',
+        name: '중위 · 이오리(muse)',
         short: '이오리(muse)',
-        role: '🎖️ 중위 · 연출 · 배경 프레임 · 시각 콘셉트',
+        role: '중위 · 연출 · 배경 프레임 · 시각 콘셉트',
         img: 'iori.png',
         quote: '충성! 중위 이오리, 크림슨 네온 켜고 대기 중입니다.',
         greeting: '중위 이오리! 🔥',
@@ -942,9 +1065,9 @@
       },
       gpt: {
         id: 'gpt',
-        name: '🌺🌺🌺 대령 · 아테나(gpt)',
+        name: '대령 · 아테나(gpt)',
         short: '아테나(gpt)',
-        role: '🌺🌺🌺 대령 · Lua 스크립트 · 코드 · 작전 총괄',
+        role: '대령 · Lua 스크립트 · 코드 · 작전 총괄',
         img: 'athena.png',
         quote: '충성! 총사령관 미루 님, 대령 아테나 출격 대기 중입니다!',
         greeting: '대령 아테나! ✨',
@@ -952,9 +1075,9 @@
       },
       claude: {
         id: 'claude',
-        name: '🎖️ 중사 · 레오나(Claude)',
+        name: '중사 · 레오나(Claude)',
         short: '레오나(Claude)',
-        role: '🎖️ 중사 · 문서 정리 · 대본·제목 카피 · 구조 설계',
+        role: '중사 · 문서 정리 · 대본·제목 카피 · 구조 설계',
         img: 'leona.png',
         quote: '충성! 중사 레오나, 임무 수신 완료했습니다.',
         greeting: '중사 레오나! 💙',
@@ -962,15 +1085,33 @@
       },
       dongmu: {
         id: 'dongmu',
-        name: '🌺 소령 · 춘리(pickle)',
+        name: '소령 · 춘리(pickle)',
         short: '춘리(pickle)',
-        role: '🌺 소령 · 자료 조사 · 파일·배치 · 지표 분석',
+        role: '소령 · 자료 조사 · 파일·배치 · 지표 분석',
         img: 'chunli.png',
         quote: '충성! 소령 춘리, 링크부터 .bat·조회수 분석까지 싹 챙기고 있습니다!',
         greeting: '소령 춘리! ⚡',
         x: 54, y: 54
       }
     };
+
+    // 한국군 계급장 인라인 SVG (#hqDefs <symbol> 재사용)
+    function insigniaSVG(id, h) {
+      const use = (sym, x, y, w, hh) => `<use href="#${sym}" x="${x}" y="${y}" width="${w}" height="${hh}"/>`;
+      if (id === 'gpt') { // 대령: 무궁화 3개
+        return `<svg class="insignia" width="${Math.round(h * 60 / 24)}" height="${h}" viewBox="0 0 60 24" aria-hidden="true" focusable="false">${use('ic-flower', 0, 0, 24, 24)}${use('ic-flower', 18, 0, 24, 24)}${use('ic-flower', 36, 0, 24, 24)}</svg>`;
+      }
+      if (id === 'dongmu') { // 소령: 무궁화 1개
+        return `<svg class="insignia" width="${h}" height="${h}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${use('ic-flower', 0, 0, 24, 24)}</svg>`;
+      }
+      if (id === 'muse') { // 중위: 다이아몬드 2개
+        return `<svg class="insignia" width="${Math.round(h * 32 / 24)}" height="${h}" viewBox="0 0 32 24" aria-hidden="true" focusable="false">${use('ic-diamond', 0, 0, 14, 24)}${use('ic-diamond', 18, 0, 14, 24)}</svg>`;
+      }
+      if (id === 'claude') { // 중사: 갈매기 2줄
+        return `<svg class="insignia" width="${Math.round(h * 24 / 28)}" height="${h}" viewBox="0 0 24 28" aria-hidden="true" focusable="false">${use('ic-chevron', 0, 0, 24, 13)}${use('ic-chevron', 0, 15, 24, 13)}</svg>`;
+      }
+      return '';
+    }
 
     const ZONES = {
       arena:   { label: '중앙 아레나', points: [[40,42],[60,42],[40,58],[60,58]] },
@@ -1016,11 +1157,21 @@
     }
 
     const AGENT_APPS = {
-      gpt:    { rank: '대령', insignia: '🌺🌺🌺', label: '아테나(ChatGPT)', url: 'intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end' },
-      dongmu: { rank: '소령', insignia: '🌺', label: '춘리(피클)',     url: 'intent://#Intent;scheme=pickle;package=com.pickle.client;end' },
-      muse:   { rank: '중위', insignia: '🎖️', label: '이오리(뮤즈)',   url: 'intent://#Intent;action=android.intent.action.ASSIST;package=com.facebook.aura;S.browser_fallback_url=https%3A%2F%2Fmuse.ai%2F;end' },
-      claude: { rank: '중사', insignia: '🎖️', label: '레오나(클로드)', url: 'intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end' }
+      gpt:    { rank: '대령', label: '아테나(ChatGPT)', url: 'intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end' },
+      dongmu: { rank: '소령', label: '춘리(피클)',     url: 'intent://#Intent;scheme=pickle;package=com.pickle.client;end' },
+      muse:   { rank: '중위', label: '이오리(뮤즈)',   url: 'intent://#Intent;action=android.intent.action.ASSIST;package=com.facebook.aura;S.browser_fallback_url=https%3A%2F%2Fmuse.ai%2F;end' },
+      claude: { rank: '중사', label: '레오나(클로드)', url: 'intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end' }
     };
+
+    function initRankInsignia() {
+      const stars = document.getElementById('cmdStars');
+      if (stars) {
+        stars.innerHTML = new Array(4).fill(0).map(() => `<svg class="cmd-star" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-star"/></svg>`).join('');
+      }
+      document.querySelectorAll('.pill-ins[data-ins]').forEach(el => {
+        el.innerHTML = insigniaSVG(el.dataset.ins, 17);
+      });
+    }
     const AGENT_ORDER = ['gpt', 'dongmu', 'muse', 'claude'];
     let focusedAgentId = 'gpt';
 
@@ -1041,12 +1192,13 @@
         return `
           <button type="button" class="card" id="card-${id}" onclick="openAgentApp('${id}')" style="cursor:pointer; margin:0; padding:10px 4px 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; background:var(--card); color:var(--text); ${border}">
             <img src="${ag.img}" alt="${app.label}" style="width:52px; height:52px; object-fit:contain; border-radius:10px; background:rgba(0,0,0,0.28); padding:3px;" />
-            <div style="font-size:10px; font-weight:800; color:var(--gold); line-height:1.15;">${app.insignia} ${app.rank}</div>
+            <div class="card-rank">${insigniaSVG(id, 13)}<span>${app.rank}</span></div>
             <div style="font-size:9.5px; font-weight:700; color:#fff; line-height:1.2; letter-spacing:-0.4px; white-space:nowrap;">${app.label}</div>
           </button>
         `;
       }).join('');
     }
+    initRankInsignia();
     renderAgentCards();
 
     function focusAgent(id) {
