@@ -1419,19 +1419,19 @@
       if (/^(미루\s*:|총사령관)/.test(line)) {
         return '<span style="color:#f5c451; font-weight:800;">' + safe + '</span>';
       }
-      if (/^(대령 아테나|대장 아테나|아테나\s*[:(]|GPT\b)/.test(line)) {
+      if (/^(대령 아테나|대장 아테나|아테나\s*(대령)?\s*[:(]|GPT\b)/.test(line)) {
         return '<span style="color:#ff8fb1; font-weight:700;">' + safe + '</span>';
       }
-      if (/^(소령 춘리|중장 춘리|춘리\s*[:(]|Pickle\b)/.test(line)) {
+      if (/^(소령 춘리|중장 춘리|춘리\s*(소령)?\s*[:(]|Pickle\b)/.test(line)) {
         return '<span style="color:#6ee7b7; font-weight:700;">' + safe + '</span>';
       }
-      if (/^(중위 이오리|대위 이오리|이오리\s*[:(]|Muse\b)/.test(line)) {
+      if (/^(중위 이오리|대위 이오리|이오리\s*(중위)?\s*[:(]|Muse\b)/.test(line)) {
         return '<span style="color:#fca5a5; font-weight:700;">' + safe + '</span>';
       }
-      if (/^(소위 쿨라|쿨라\s*[:(]|Vooy\b|Kula\b)/.test(line)) {
+      if (/^(소위 쿨라|쿨라\s*(소위)?\s*[:(]|Vooy\b|Kula\b)/.test(line)) {
         return '<span style="color:#7ef0e0; font-weight:700;">' + safe + '</span>';
       }
-      if (/^(중사 레오나|중위 레오나|레오나\s*[:(]|Claude\b)/.test(line)) {
+      if (/^(중사 레오나|중위 레오나|레오나\s*(중사)?\s*[:(]|Claude\b)/.test(line)) {
         return '<span style="color:#93c5fd; font-weight:700;">' + safe + '</span>';
       }
       if (/^([1-8]\.\s|🔥\sRUGEN)/.test(line)) {
