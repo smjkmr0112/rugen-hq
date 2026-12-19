@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rugen-hq-v12';
+const CACHE_NAME = 'rugen-hq-v13';
 const ASSETS = [
   './',
   './index.html',
